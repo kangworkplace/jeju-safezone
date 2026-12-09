@@ -9,47 +9,56 @@
  document.documentElement.dataset.theme=t;})();
 </script>
 <style>
-:root{--bg:#eef2f7;--card:#fff;--soft:#f6f8fb;--screen:#f4f6f9;--ink:#1d2633;--sub:#5b6675;--line:#e1e6ee;
-  --teal:#0e7c6b;--red:#b3122e;--ok:#2f8f5b;--shadow:rgba(30,40,60,.08);--phone:#111;color-scheme:light}
-:root[data-theme=dark]{--bg:#0f141b;--card:#18202a;--soft:#1e2732;--screen:#121922;--ink:#e8edf3;--sub:#9aa6b4;--line:#2a3441;
-  --teal:#2fae95;--red:#d0304b;--ok:#3aa56c;--shadow:rgba(0,0,0,.35);--phone:#000;color-scheme:dark}
+:root{--bg:#f3f5f8;--card:#fff;--soft:#f1f4f8;--screen:#f5f7fa;--ink:#0f1b2d;--sub:#5a6678;--line:#e2e7ee;
+  --brand:#d7192f;--brand-d:#a50f22;--brand-t:#fde8ea;--navy:#0f2a4a;--ok:#1f8a5b;--shadow:rgba(15,27,45,.08);--phone:#0f1b2d;color-scheme:light}
+:root[data-theme=dark]{--bg:#0a0f18;--card:#121a26;--soft:#18222f;--screen:#0d141e;--ink:#eaf0f6;--sub:#93a1b2;--line:#243041;
+  --brand:#ff3b4e;--brand-d:#c81e33;--brand-t:#3a1219;--navy:#9fc3ff;--ok:#36b27a;--shadow:rgba(0,0,0,.45);--phone:#000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em}
 body{transition:background .3s}
-header{display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--card);border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:22px;font-weight:900}
-header h1 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
+header{position:relative;display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--brand);color:#fff;overflow:hidden}
+:root[data-theme=dark] header{background:linear-gradient(90deg,#7a0d1b,#b3132a)}
+.logo{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.ecg{position:absolute;left:0;right:0;bottom:0;height:26px;width:100%;opacity:.35;pointer-events:none}
+.ecg path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 4s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){.ecg path{animation:none;stroke-dashoffset:0}}
+header h1{position:relative;margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+header h1 small{font-size:13px;font-weight:400;color:rgba(255,255,255,.85);margin-left:8px}
 .tabs{display:flex;gap:6px;margin-left:auto}
-.tabs button,.tool{border:1px solid var(--line);background:var(--soft);color:var(--sub);padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
-.tabs button.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.tabs,.tools,.clock{position:relative}
+.tabs button,.tool{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tabs button:hover,.tool:hover{background:rgba(255,255,255,.24)}
+.tabs button.on{background:#fff;color:var(--brand-d);border-color:#fff}
 .tool{padding:8px 12px;font-size:14px}
 .tools{display:flex;gap:6px}
-.clock{font-weight:800;font-variant-numeric:tabular-nums;background:var(--soft);padding:8px 12px;border-radius:8px;white-space:nowrap}
-.legendbar{font-size:12px;color:var(--sub);padding:8px 28px;display:flex;gap:18px;flex-wrap:wrap}
+.clock{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.18);color:#fff;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.legendbar{font-size:12px;color:var(--sub);padding:9px 28px;display:flex;gap:18px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line)}
 .legendbar b{color:var(--ink)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:12px 28px 28px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px var(--shadow)}
 svg text{font-family:inherit}
 .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .controls label{font-size:13px;color:var(--sub);font-weight:700}
 select,.btn{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .btn{cursor:pointer;font-weight:800}
-.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* phone (데스크톱에선 휴대폰 틀) */
 .phone{width:380px;margin:0 auto;background:var(--phone);border-radius:40px;padding:14px;box-shadow:0 20px 40px var(--shadow)}
 .screen{background:var(--screen);border-radius:28px;height:760px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .sbar{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:700}
 .apphead{padding:6px 18px 10px}
-.apphead .t{font-size:18px;font-weight:900;color:var(--teal)}
+.apphead .t{font-size:18px;font-weight:800;color:var(--brand)}
 .apphead .loc{font-size:13px;color:var(--sub);margin-top:2px}
 .quick{display:none;gap:6px;margin-top:10px;flex-wrap:wrap}
 .quick button{flex:1 1 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;min-height:44px}
-.quick button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.quick button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .scroll{flex:1;overflow:auto;padding:0 14px 90px}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 6px var(--shadow)}
-.card h4{margin:0 0 8px;font-size:13px;color:var(--sub)}
-.big{font-size:34px;font-weight:900;line-height:1.1}
+.card h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:6px}
+.card h4::before{content:'';flex:none;width:10px;height:10px;background:var(--brand);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.big{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big small{font-size:14px;font-weight:700;color:var(--sub)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0}
@@ -61,17 +70,19 @@ select,.btn{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;borde
 @media (prefers-reduced-motion: reduce){.alert{animation:none}}
 .feed{font-size:12px;color:var(--sub);max-height:150px;overflow:auto}
 .feed div{padding:3px 0;border-bottom:1px dashed var(--line)}
-.sos{position:absolute;left:14px;right:14px;bottom:14px;background:var(--red);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px rgba(179,18,46,.35)}
+.sos{position:absolute;left:14px;right:14px;bottom:14px;background:var(--brand);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(215,25,47,.4);animation:siren 2s ease-out infinite}
+@keyframes siren{0%{box-shadow:0 0 0 0 rgba(215,25,47,.55),0 6px 16px rgba(215,25,47,.4)}70%{box-shadow:0 0 0 14px rgba(215,25,47,0),0 6px 16px rgba(215,25,47,.4)}100%{box-shadow:0 0 0 0 rgba(215,25,47,0),0 6px 16px rgba(215,25,47,.4)}}
+@media (prefers-reduced-motion: reduce){.sos{animation:none}}
 .modal{position:absolute;inset:0;background:rgba(10,15,25,.6);display:none;align-items:flex-end;z-index:50}
 .modal.on{display:flex}
 .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px;font-size:13px}
-.sheet h3{margin:0 0 10px;color:var(--red)}
+.sheet h3{margin:0 0 10px;color:var(--brand)}
 .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%}
 /* dashboard */
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:var(--soft);border-radius:12px;padding:12px}
-.kpi .v{font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.kpi .v{font-size:26px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
 .kpi .l{font-size:12px;color:var(--sub)}
 .risk{display:grid;grid-template-columns:22px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
 .risk .n{font-weight:900;color:var(--sub)}
@@ -92,6 +103,7 @@ body.m header h1{font-size:18px} body.m header h1 small{display:none}
 body.m header .tabs,body.m header .clock{display:none}
 body.m .tools{margin-left:auto}
 body.m .tool{padding:8px 10px;min-height:40px}
+body.m .logo{width:32px;height:32px;border-radius:9px}
 body.m .legendbar{display:none}
 body.m main{display:block;padding:12px 12px calc(150px + env(safe-area-inset-bottom))}
 body.m .phone{width:auto;padding:0;background:none;box-shadow:none;border-radius:0}
@@ -108,7 +120,8 @@ body.m select,body.m .btn{font-size:16px;min-height:44px}
 body.m .bnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 body.m .bnav button{border:0;background:none;color:var(--sub);font:inherit;font-size:12px;font-weight:800;padding:8px 2px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 body.m .bnav button span{font-size:20px;line-height:1}
-body.m .bnav button.on{color:var(--teal)}
+body.m .bnav button.on{color:var(--brand)}
+body.m .bnav button.on span{transform:scale(1.1)}
 body.m .panel{padding:12px}
 body.m .controls{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px}
 body.m .controls .btn{grid-column:span 1}
@@ -130,6 +143,8 @@ body.m[data-view=dash] main{padding-bottom:calc(80px + env(safe-area-inset-botto
 </style></head>
 <body>
 <header>
+  <svg class="ecg" viewBox="0 0 1400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 H520 l14 0 8-12 10 22 8-18 6 8 H900 l14 0 8-12 10 22 8-18 6 8 H1400" fill="none" stroke="#fff" stroke-width="2"/></svg>
+  <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#d7192f"/></svg></div>
   <h1><span data-en="Jeju SafeZone">제주 세이프존</span> <small data-en="Tourism big data × emergency-care dead zones · live demo">관광 빅데이터 × 응급의료 데드존 · 실시간 시연</small></h1>
   <div class="clock" id="clock">--:--</div>
   <div class="tabs"><button id="tabA" class="on" data-en="Traveler app">관광객 앱</button><button id="tabB" data-en="Provincial dashboard">지자체 대시보드</button></div>
@@ -272,12 +287,12 @@ function applyLang(){
 
 // ---------- 테마 ----------
 const PAL = {
-  light:{glow:'#f6f8fb',edge:'#7d8aa0',seam:'#ffffff',city:'#d7e3ef',fill:{'복합형':'#e9b8c1','이송형':'#f3cdb3','출동형':'#f1e0aa'},ink:'#1d2633',halo:'#ffffff',cityInk:'#3a4c66',spot:'#0e7c6b',spotInk:'#0b5c50',route:'#1d2633',peak:'#7a6a58',
-         risk:[[0,[240,244,248]],[.35,[244,214,160]],[.65,[226,120,80]],[1,[140,16,40]]]},
-  dark:{glow:'#18202a',edge:'#6b7a8f',seam:'#0f141b',city:'#22344a',fill:{'복합형':'#6b2733','이송형':'#6e3e22','출동형':'#5f4d17'},ink:'#eef2f6',halo:'#0f141b',cityInk:'#a9bdd6',spot:'#3cc4a8',spotInk:'#8ee3cf',route:'#c9d3df',peak:'#b8a690',
-         risk:[[0,[34,44,58]],[.35,[110,86,40]],[.65,[176,76,48]],[1,[214,40,70]]]}
+  light:{glow:'#ffffff',edge:'#9aa6b6',seam:'#ffffff',city:'#e3ebf5',fill:{'복합형':'#f4b3bb','이송형':'#f9cfb4','출동형':'#f8e2a2'},ink:'#0f1b2d',halo:'#ffffff',cityInk:'#2f4a6d',spot:'#0f2a4a',spotInk:'#0f2a4a',route:'#0f2a4a',car:'#d7192f',peak:'#6b7a8f',
+         risk:[[0,[238,242,247]],[.35,[250,214,170]],[.65,[236,110,80]],[1,[170,12,36]]]},
+  dark:{glow:'#121a26',edge:'#3a4a5f',seam:'#0a0f18',city:'#182638',fill:{'복합형':'#5e1a25','이송형':'#5c3015','출동형':'#4f400f'},ink:'#eaf0f6',halo:'#0a0f18',cityInk:'#9fb6d3',spot:'#9fc3ff',spotInk:'#cfe0ff',route:'#9fc3ff',car:'#ff3b4e',peak:'#8796aa',
+         risk:[[0,[24,34,48]],[.35,[100,70,32]],[.65,[180,60,44]],[1,[255,59,78]]]}
 };
-const TC = {'복합형':'#a8213a','이송형':'#d9692b','출동형':'#b98a12'};
+const TC = {'복합형':'#c8102e','이송형':'#e0621b','출동형':'#c79100'};
 const pal = () => PAL[document.documentElement.dataset.theme==='dark'?'dark':'light'];
 function setTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem('sz-theme',t)}catch(e){}
   $('themeBtn').textContent = t==='dark' ? '☀️' : '🌙'; $('themeBtn').title = t==='dark' ? L('라이트 모드','Light mode') : L('다크 모드','Dark mode'); }
@@ -294,10 +309,10 @@ function baseMap(svg, fillFn, withTour){
   s += `<polygon points="700,592 715,568 730,592" fill="${c.peak}"/>`;
   const fs = lang==='en' ? 19 : 24;
   for(const k in DATA.lab){ const [x,y]=DATA.lab[k];
-    s += `<text x="${x}" y="${y}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="${c.ink}" stroke="${c.halo}" stroke-width="5" paint-order="stroke">${nm(k)}</text>`;
+    s += `<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${c.ink}" stroke="${c.halo}" stroke-width="5" paint-order="stroke">${nm(k)}</text>`;
     s += `<text id="${svg.id}_sub_${k}" x="${x}" y="${y+26}" font-size="15" font-weight="700" text-anchor="middle" fill="${c.ink}" stroke="${c.halo}" stroke-width="4" paint-order="stroke"></text>`; }
   s += `<text x="675" y="430" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('제주시 시내','Jeju City')}</text><text x="655" y="740" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('서귀포시 시내','Seogwipo City')}</text>`;
-  for(const h of DATA.hosp) s += `<rect x="${h.x-14}" y="${h.y-14}" width="28" height="28" rx="6" fill="#1f5fbf" stroke="${c.halo}" stroke-width="3"/><path d="M${h.x-7} ${h.y}h14M${h.x} ${h.y-7}v14" stroke="#fff" stroke-width="4"/>`;
+  for(const h of DATA.hosp) s += `<rect x="${h.x-16}" y="${h.y-16}" width="32" height="32" rx="7" fill="#fff" stroke="#d7192f" stroke-width="3"/><path d="M${h.x-9} ${h.y}h18M${h.x} ${h.y-9}v18" stroke="#d7192f" stroke-width="6"/>`;
   if(withTour) for(const t of DATA.spots) s += `<g><circle cx="${t.x}" cy="${t.y}" r="6" fill="${c.spot}" stroke="${c.halo}" stroke-width="2"/><text x="${t.x+9}" y="${t.y+5}" font-size="13" font-weight="700" fill="${c.spotInk}" stroke="${c.halo}" stroke-width="3" paint-order="stroke">${nm(t.n)}</text></g>`;
   svg.innerHTML = s;
 }
@@ -327,9 +342,9 @@ function redrawA(){
   for(const k in DATA.lab) $(`mapA_sub_${k}`).textContent = L(`병원까지 ${Math.round(D[k].tot)}분`, `${Math.round(D[k].tot)} min to ER`);
   const r = DATA.routes[routeSel.value||0], c = pal();
   mapA.insertAdjacentHTML('beforeend', `<polyline id="rline" points="${pts(r.pts.map(p=>[p[0],p[1]]))}" fill="none" stroke="${c.route}" stroke-width="3" stroke-dasharray="8 7" opacity=".55" style="display:${mode()==='route'?'inline':'none'}"/>
-    <polyline id="trail" points="" fill="none" stroke="${c.spot}" stroke-width="6" stroke-linecap="round"/>
-    <circle id="ring" r="26" cx="-99" cy="-99" fill="${c.spot}" opacity=".2"><animate attributeName="r" values="18;34;18" dur="1.6s" repeatCount="indefinite"/></circle>
-    <circle id="car" r="11" cx="-99" cy="-99" fill="${c.spot}" stroke="${c.halo}" stroke-width="4"/>`);
+    <polyline id="trail" points="" fill="none" stroke="${c.route}" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <circle id="ring" r="26" cx="-99" cy="-99" fill="${c.car}" opacity=".25"><animate attributeName="r" values="18;34;18" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle id="car" r="11" cx="-99" cy="-99" fill="${c.car}" stroke="#fff" stroke-width="4"/>`);
   if(cur) placeCar(cur[0],cur[1]);
   drawTrail();
 }
@@ -390,7 +405,7 @@ function updatePhone(k,p){
     $('ptot').innerHTML = `${d.tot}${unit}`;
     $('ptype').innerHTML = `<span class="pill" style="background:${TC[TYPE[k]]}">${L(`${TYPE[k]} 데드존`, `${nm(TYPE[k])} dead zone`)}</span>`;
     $('parr').textContent = L(`${d.arr}분`,`${d.arr} min`); $('ptr').textContent = L(`${d.tr}분`,`${d.tr} min`);
-    $('pcmp').innerHTML = `<span style="color:var(--red)">+${(d.tot-DONGAVG.tot).toFixed(1)} ${L('분','min')}</span>`;
+    $('pcmp').innerHTML = `<span style="color:var(--brand)">+${(d.tot-DONGAVG.tot).toFixed(1)} ${L('분','min')}</span>`;
   }
   $('pers').innerHTML = nearestERs(p).map(e=>{
     const pct=e.beds/e.cap, c = pct<.2?'#c0392b':pct<.5?'#d9692b':'#2f8f5b';
