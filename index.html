@@ -62,6 +62,14 @@ select,.btn{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;borde
 .act{font-size:12px;color:#fff;border-radius:10px;padding:10px 12px;margin-top:8px}
 .hidden{display:none!important}
 .note{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+@media(max-width:860px){
+  header{flex-wrap:wrap;padding:12px 14px;gap:10px} header h1{font-size:18px} header h1 small{display:block;margin:2px 0 0}
+  .tabs{margin-left:0} .legendbar{padding:6px 14px}
+  main{grid-template-columns:minmax(0,1fr);padding:8px 10px 20px;gap:12px}
+  .phone{width:100%;padding:0;background:none;box-shadow:none;border-radius:0}
+  .screen{height:78vh;border-radius:18px;border:1px solid var(--line)} .sbar{display:none}
+  .controls select,.controls .btn{font-size:16px;min-height:40px}
+}
 </style></head>
 <body>
 <header>
