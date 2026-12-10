@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제주 세이프존 · 시연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script>
 /* 테마는 화면이 그려지기 전에 정한다 (깜빡임 방지) */
 (function(){let t=null;try{t=localStorage.getItem('sz-theme')}catch(e){}
@@ -9,30 +10,28 @@
  document.documentElement.dataset.theme=t;})();
 </script>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--soft:#f1f4f8;--screen:#f5f7fa;--ink:#0f1b2d;--sub:#5a6678;--line:#e2e7ee;
-  --brand:#d7192f;--brand-d:#a50f22;--brand-t:#fde8ea;--navy:#0f2a4a;--ok:#1f8a5b;--shadow:rgba(15,27,45,.08);--phone:#0f1b2d;color-scheme:light}
-:root[data-theme=dark]{--bg:#0a0f18;--card:#121a26;--soft:#18222f;--screen:#0d141e;--ink:#eaf0f6;--sub:#93a1b2;--line:#243041;
-  --brand:#ff3b4e;--brand-d:#c81e33;--brand-t:#3a1219;--navy:#9fc3ff;--ok:#36b27a;--shadow:rgba(0,0,0,.45);--phone:#000;color-scheme:dark}
+:root{--bg:#fbfbf7;--card:#fff;--soft:#f4f5ef;--screen:#fbfbf7;--ink:#1a1a1a;--sub:#666b62;--line:#e6e8df;
+  --brand:#d7192f;--brand-d:#a50f22;--lime:#c8e600;--limeInk:#5d6b00;--char:#1a1a1a;--hd:#fff;--hdInk:#1a1a1a;
+  --ok:#1f8a5b;--shadow:rgba(26,26,26,.07);--phone:#1a1a1a;color-scheme:light}
+:root[data-theme=dark]{--bg:#111311;--card:#1b1d1b;--soft:#242724;--screen:#141614;--ink:#f1f3ec;--sub:#a4a99c;--line:#2f332e;
+  --brand:#ff3348;--brand-d:#d7192f;--lime:#d4f23a;--limeInk:#d4f23a;--char:#060706;--hd:#1b1d1b;--hdInk:#f1f3ec;
+  --ok:#36b27a;--shadow:rgba(0,0,0,.45);--phone:#000;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em}
 body{transition:background .3s}
-header{position:relative;display:flex;align-items:center;gap:14px;padding:14px 28px;background:var(--brand);color:#fff;overflow:hidden}
-:root[data-theme=dark] header{background:linear-gradient(90deg,#7a0d1b,#b3132a)}
-.logo{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.ecg{position:absolute;left:0;right:0;bottom:0;height:26px;width:100%;opacity:.35;pointer-events:none}
-.ecg path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 4s linear infinite}
-@keyframes ecg{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){.ecg path{animation:none;stroke-dashoffset:0}}
+header{position:relative;display:flex;align-items:center;gap:14px;padding:14px 28px 20px;background:var(--hd);color:var(--hdInk)}
+header::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(90deg,var(--brand) 0 28px,var(--lime) 28px 56px)}
+.logo{flex:none;width:38px;height:38px;border-radius:10px;background:var(--brand);display:grid;place-items:center}
 header h1{position:relative;margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
-header h1 small{font-size:13px;font-weight:400;color:rgba(255,255,255,.85);margin-left:8px}
+header h1 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:8px}
 .tabs{display:flex;gap:6px;margin-left:auto}
 .tabs,.tools,.clock{position:relative}
-.tabs button,.tool{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
-.tabs button:hover,.tool:hover{background:rgba(255,255,255,.24)}
-.tabs button.on{background:#fff;color:var(--brand-d);border-color:#fff}
+.tabs button,.tool{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:9px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tabs button:hover,.tool:hover{border-color:var(--sub)}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
 .tool{padding:8px 12px;font-size:14px}
 .tools{display:flex;gap:6px}
-.clock{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.18);color:#fff;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.clock{font-weight:700;font-variant-numeric:tabular-nums;background:var(--char);color:var(--lime);padding:8px 12px;border-radius:8px;white-space:nowrap}
 .legendbar{font-size:12px;color:var(--sub);padding:9px 28px;display:flex;gap:18px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line)}
 .legendbar b{color:var(--ink)}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;padding:12px 28px 28px}
@@ -60,18 +59,23 @@ select,.btn{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;borde
 .card h4::before{content:'';flex:none;width:10px;height:10px;background:var(--brand);clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
 .big{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big small{font-size:14px;font-weight:700;color:var(--sub)}
+#ptot{color:var(--brand)}
 .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:4px 0}
 .row b{font-variant-numeric:tabular-nums;text-align:right}
 .alert{border-radius:16px;padding:12px 14px;margin-bottom:10px;color:#fff;animation:pop .4s ease}
 .alert .h{font-weight:900;font-size:15px}
 .alert .b{font-size:13px;margin-top:4px;opacity:.95;line-height:1.45}
+.alert.dz{background:var(--char);border:1px solid transparent}
+:root[data-theme=dark] .alert.dz{border-color:rgba(212,242,58,.35)}
+.alert.dz .h{color:var(--lime)}
+.alert .lv{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;vertical-align:2px}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion: reduce){.alert{animation:none}}
 .feed{font-size:12px;color:var(--sub);max-height:150px;overflow:auto}
 .feed div{padding:3px 0;border-bottom:1px dashed var(--line)}
-.sos{position:absolute;left:14px;right:14px;bottom:14px;background:var(--brand);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(215,25,47,.4);animation:siren 2s ease-out infinite}
-@keyframes siren{0%{box-shadow:0 0 0 0 rgba(215,25,47,.55),0 6px 16px rgba(215,25,47,.4)}70%{box-shadow:0 0 0 14px rgba(215,25,47,0),0 6px 16px rgba(215,25,47,.4)}100%{box-shadow:0 0 0 0 rgba(215,25,47,0),0 6px 16px rgba(215,25,47,.4)}}
+.sos{position:absolute;left:14px;right:14px;bottom:14px;background:var(--brand);color:#fff;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 0 0 4px var(--lime),0 6px 16px rgba(215,25,47,.35);animation:siren 2s ease-out infinite}
+@keyframes siren{0%{box-shadow:0 0 0 4px var(--lime),0 0 0 4px rgba(200,230,0,.6),0 6px 16px rgba(215,25,47,.35)}70%{box-shadow:0 0 0 4px var(--lime),0 0 0 16px rgba(200,230,0,0),0 6px 16px rgba(215,25,47,.35)}100%{box-shadow:0 0 0 4px var(--lime),0 0 0 4px rgba(200,230,0,0),0 6px 16px rgba(215,25,47,.35)}}
 @media (prefers-reduced-motion: reduce){.sos{animation:none}}
 .modal{position:absolute;inset:0;background:rgba(10,15,25,.6);display:none;align-items:flex-end;z-index:50}
 .modal.on{display:flex}
@@ -143,8 +147,7 @@ body.m[data-view=dash] main{padding-bottom:calc(80px + env(safe-area-inset-botto
 </style></head>
 <body>
 <header>
-  <svg class="ecg" viewBox="0 0 1400 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 H520 l14 0 8-12 10 22 8-18 6 8 H900 l14 0 8-12 10 22 8-18 6 8 H1400" fill="none" stroke="#fff" stroke-width="2"/></svg>
-  <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#d7192f"/></svg></div>
+  <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#fff"/></svg></div>
   <h1><span data-en="Jeju SafeZone">제주 세이프존</span> <small data-en="Tourism big data × emergency-care dead zones · live demo">관광 빅데이터 × 응급의료 데드존 · 실시간 시연</small></h1>
   <div class="clock" id="clock">--:--</div>
   <div class="tabs"><button id="tabA" class="on" data-en="Traveler app">관광객 앱</button><button id="tabB" data-en="Provincial dashboard">지자체 대시보드</button></div>
@@ -287,10 +290,10 @@ function applyLang(){
 
 // ---------- 테마 ----------
 const PAL = {
-  light:{glow:'#ffffff',edge:'#9aa6b6',seam:'#ffffff',city:'#e3ebf5',fill:{'복합형':'#f4b3bb','이송형':'#f9cfb4','출동형':'#f8e2a2'},ink:'#0f1b2d',halo:'#ffffff',cityInk:'#2f4a6d',spot:'#0f2a4a',spotInk:'#0f2a4a',route:'#0f2a4a',car:'#d7192f',peak:'#6b7a8f',
-         risk:[[0,[238,242,247]],[.35,[250,214,170]],[.65,[236,110,80]],[1,[170,12,36]]]},
-  dark:{glow:'#121a26',edge:'#3a4a5f',seam:'#0a0f18',city:'#182638',fill:{'복합형':'#5e1a25','이송형':'#5c3015','출동형':'#4f400f'},ink:'#eaf0f6',halo:'#0a0f18',cityInk:'#9fb6d3',spot:'#9fc3ff',spotInk:'#cfe0ff',route:'#9fc3ff',car:'#ff3b4e',peak:'#8796aa',
-         risk:[[0,[24,34,48]],[.35,[100,70,32]],[.65,[180,60,44]],[1,[255,59,78]]]}
+  light:{glow:'#ffffff',edge:'#a3a89c',seam:'#ffffff',city:'#eceee6',fill:{'복합형':'#f5b5bd','이송형':'#f9d0b6','출동형':'#f6e6a8'},ink:'#1a1a1a',halo:'#ffffff',cityInk:'#4a5044',spot:'#1a1a1a',spotInk:'#1a1a1a',route:'#1a1a1a',car:'#d7192f',peak:'#7d8275',
+         risk:[[0,[240,241,235]],[.35,[248,214,168]],[.65,[236,108,80]],[1,[180,14,38]]]},
+  dark:{glow:'#1b1d1b',edge:'#3d423b',seam:'#111311',city:'#262a24',fill:{'복합형':'#5e1a25','이송형':'#5c3015','출동형':'#4f400f'},ink:'#f1f3ec',halo:'#111311',cityInk:'#c9cfbf',spot:'#d4f23a',spotInk:'#e6f79a',route:'#d4f23a',car:'#ff3348',peak:'#8d9384',
+         risk:[[0,[36,39,36]],[.35,[104,74,30]],[.65,[184,62,44]],[1,[255,51,72]]]}
 };
 const TC = {'복합형':'#c8102e','이송형':'#e0621b','출동형':'#c79100'};
 const pal = () => PAL[document.documentElement.dataset.theme==='dark'?'dark':'light'];
@@ -381,7 +384,7 @@ function onEnter(k){
     if(d.arr>=12) tips.push(L(`구급차 도착 ${d.arr}분 → 주변 AED 위치를 미리 확인하세요`, `Ambulance takes ${d.arr} min → check where the nearest AED is`));
     if(+$('wx').value==2) tips.push(L('결빙 구간: 중산간 도로 대신 해안도로 우회 권장', 'Ice: take the coastal road instead of mid-mountain roads'));
     if(+$('exp').value>=2 && d.tot>=55) tips.push(L('초보 운전: 야간 이동은 피하세요', 'New driver: avoid driving here at night'));
-    html = `<div class="alert" style="background:${lv.c}"><div class="h">⚠️ ${L(`응급의료 데드존 진입 · ${k}`, `Entering an emergency-care dead zone · ${nm(k)}`)}</div>
+    html = `<div class="alert dz"><div class="h">⚠️ ${L(`응급의료 데드존 진입 · ${k}`, `Entering an emergency-care dead zone · ${nm(k)}`)}<span class="lv" style="background:${lv.c}">${lv.txt}</span></div>
       <div class="b">${L(`여기서 쓰러지면 병원까지 평균 <b>${d.tot}분</b> (시내의 ${(d.tot/DONGAVG.tot).toFixed(1)}배)`, `If you collapse here, reaching a hospital takes <b>${d.tot} min</b> on average (${(d.tot/DONGAVG.tot).toFixed(1)}× the city)`)}<br>${tips.map(t=>'· '+t).join('<br>')}${why.length?`<br><span style="opacity:.8">${L('위험도 가중','Risk raised by')}: ${why.join(', ')}</span>`:''}</div></div>`;
     logFeed(L(`⚠️ ${k} 진입 · ${TYPE[k]} · 위험도 ${lv.txt}`, `⚠️ Entered ${nm(k)} · ${nm(TYPE[k])} · risk ${lv.txt}`));
   }
