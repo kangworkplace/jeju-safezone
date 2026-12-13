@@ -1,20 +1,12 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
 <title>제주 세이프존 · 시연</title>
-<script>
-/* 테마는 화면이 그려지기 전에 정한다 (깜빡임 방지) */
-(function(){let t=null;try{t=localStorage.getItem('sz-theme')}catch(e){}
- if(!t) t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
- document.documentElement.dataset.theme=t;})();
-</script>
 <style>
 :root{--bg:#f2f4f7;--card:#fff;--soft:#eef1f6;--screen:#f2f4f7;--ink:#0b1b33;--sub:#56647a;--line:#dfe5ed;
   --brand:#dc2f3d;--pri:#0b2545;--priT:#0b2545;--hd:#0b2545;--ring:rgba(220,47,61,.22);
-  --shadow:rgba(11,37,69,.08);--phone:#0b1b33;color-scheme:light}
-:root[data-theme=dark]{--bg:#0a1322;--card:#121f34;--soft:#1a2942;--screen:#0d182a;--ink:#e9eff8;--sub:#9cabc2;--line:#263853;
-  --brand:#e0404d;--pri:#2f66b5;--priT:#9cc0ff;--hd:#0b2545;--ring:rgba(224,64,77,.3);
-  --shadow:rgba(0,0,0,.4);--phone:#000;color-scheme:dark}
+  --shadow:rgba(11,37,69,.08);--phone:#0b1b33;color-scheme:light only}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em}
 body{transition:background .3s}
@@ -30,6 +22,9 @@ header h1 small{font-size:13px;font-weight:400;color:#c3d0e2;margin-left:8px}
 .tabs button.on{background:#fff;color:#0b2545;border-color:#fff}
 .tool{padding:8px 12px;font-size:14px}
 .tools{display:flex;gap:6px}
+#langSel{font-size:14px}
+#langSel option{color:#0b1b33;background:#fff}
+:root:lang(zh) body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Malgun Gothic",sans-serif}
 .clock{font-weight:700;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.28);color:#fff;padding:8px 12px;border-radius:8px;white-space:nowrap}
 .legendbar{font-size:12px;color:var(--sub);padding:9px 28px;display:flex;gap:18px;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line)}
 .legendbar b{color:var(--ink)}
@@ -147,79 +142,78 @@ body.m[data-view=dash] main{padding-bottom:calc(80px + env(safe-area-inset-botto
 <body>
 <header>
   <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#fff"/></svg></div>
-  <h1><span data-en="Jeju SafeZone">제주 세이프존</span> <small data-en="Tourism big data × emergency-care dead zones · live demo">관광 빅데이터 × 응급의료 데드존 · 실시간 시연</small></h1>
+  <h1><span data-en="Jeju SafeZone" data-zh="济州安全区">제주 세이프존</span> <small data-en="Tourism big data × emergency-care dead zones · live demo" data-zh="旅游大数据 × 急救盲区 · 实时演示">관광 빅데이터 × 응급의료 데드존 · 실시간 시연</small></h1>
   <div class="clock" id="clock">--:--</div>
-  <div class="tabs"><button id="tabA" class="on" data-en="Traveler app">관광객 앱</button><button id="tabB" data-en="Provincial dashboard">지자체 대시보드</button></div>
+  <div class="tabs"><button id="tabA" class="on" data-en="Traveler app" data-zh="游客应用">관광객 앱</button><button id="tabB" data-en="Provincial dashboard" data-zh="政府管理面板">지자체 대시보드</button></div>
   <div class="tools">
-    <button class="tool" id="themeBtn" aria-label="theme">🌙</button>
-    <button class="tool" id="langBtn">EN</button>
+    <select class="tool" id="langSel" aria-label="Language / 언어 / 语言"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh" lang="zh-CN">中文</option></select>
     <a class="tool" id="verLink" href="#"></a>
   </div>
 </header>
 <div class="legendbar">
-  <span data-en="<b>● Measured</b> 119 arrival, transport and call-to-hospital times by town (Jeju Fire HQ, 2022–2025)"><b>● 실측</b> 읍면별 119 현장도착·이송·신고→병원 시간 (제주소방안전본부 2022~2025)</span>
-  <span data-en="<b>○ Simulated</b> traveler location and counts, ER beds, weather → in a real service: rental-car GPS, visitor-population API, National Medical Center bed API, C-ITS"><b>○ 모의</b> 관광객 위치·인원, 응급실 병상, 날씨 → 실제 서비스에선 렌터카 GPS·읍면동 방문인구 API·국립중앙의료원 병상 API·C-ITS로 대체</span>
+  <span data-en="<b>● Measured</b> 119 arrival, transport and call-to-hospital times by town (Jeju Fire HQ, 2022–2025)" data-zh="<b>● 实测</b> 各邑面119到达现场、转运、报警至送达医院的时间（济州消防安全本部 2022~2025）"><b>● 실측</b> 읍면별 119 현장도착·이송·신고→병원 시간 (제주소방안전본부 2022~2025)</span>
+  <span data-en="<b>○ Simulated</b> traveler location and counts, ER beds, weather → in a real service: rental-car GPS, visitor-population API, National Medical Center bed API, C-ITS" data-zh="<b>○ 模拟</b> 游客位置与人数、急诊床位、天气 → 正式服务将改用租车GPS、访客人口API、国立中央医疗院床位API、C-ITS"><b>○ 모의</b> 관광객 위치·인원, 응급실 병상, 날씨 → 실제 서비스에선 렌터카 GPS·읍면동 방문인구 API·국립중앙의료원 병상 API·C-ITS로 대체</span>
 </div>
 
 <!-- ============ 관광객 앱 ============ -->
 <main id="viewA">
   <div class="panel">
     <div class="controls">
-      <label for="src" data-en="Location">위치</label>
-      <select id="src"><option value="route" data-en="Demo route">시연 코스</option><option value="gps" data-en="📡 My GPS (live)">📡 내 GPS (실시간)</option><option value="vgps" data-en="Virtual GPS (landmark)">가상 GPS (관광지 좌표)</option></select>
-      <label for="route" class="mOnly hidden" data-en="Route">코스</label>
+      <label for="src" data-en="Location" data-zh="位置">위치</label>
+      <select id="src"><option value="route" data-en="Demo route" data-zh="演示路线">시연 코스</option><option value="gps" data-en="📡 My GPS (live)" data-zh="📡 我的GPS（实时）">📡 내 GPS (실시간)</option><option value="vgps" data-en="Virtual GPS (landmark)" data-zh="虚拟GPS（景点坐标）">가상 GPS (관광지 좌표)</option></select>
+      <label for="route" class="mOnly hidden" data-en="Route" data-zh="路线">코스</label>
       <select id="route"></select>
-      <label for="vspot" class="mOnly hidden" data-en="Place">장소</label>
+      <label for="vspot" class="mOnly hidden" data-en="Place" data-zh="地点">장소</label>
       <select id="vspot" class="hidden"></select>
       <span id="gpsStat" class="note hidden" style="margin:0"></span>
-      <label for="exp" data-en="Driving experience">운전 경력</label>
-      <select id="exp"><option value="2" data-en="Under 1 year">1년 미만</option><option value="1" data-en="1–5 years">1~5년</option><option value="0" data-en="5+ years">5년 이상</option></select>
-      <label for="comp" data-en="Travelling with">동행</label>
-      <select id="comp"><option value="0" data-en="Adults only">성인만</option><option value="1" data-en="Someone 65+">65세 이상 동행</option><option value="1" data-en="An infant">영유아 동행</option></select>
-      <label for="wx" data-en="Weather">날씨</label>
-      <select id="wx"><option value="0" data-en="Clear">맑음</option><option value="1" data-en="Rain">비</option><option value="1" data-en="Fog">안개</option><option value="2" data-en="Ice">결빙</option></select>
-      <label for="speed" data-en="Speed">배속</label>
+      <label for="exp" data-en="Driving experience" data-zh="驾龄">운전 경력</label>
+      <select id="exp"><option value="2" data-en="Under 1 year" data-zh="不满1年">1년 미만</option><option value="1" data-en="1–5 years" data-zh="1~5年">1~5년</option><option value="0" data-en="5+ years" data-zh="5年以上">5년 이상</option></select>
+      <label for="comp" data-en="Travelling with" data-zh="同行者">동행</label>
+      <select id="comp"><option value="0" data-en="Adults only" data-zh="仅成人">성인만</option><option value="1" data-en="Someone 65+" data-zh="有65岁以上老人">65세 이상 동행</option><option value="1" data-en="An infant" data-zh="有婴幼儿">영유아 동행</option></select>
+      <label for="wx" data-en="Weather" data-zh="天气">날씨</label>
+      <select id="wx"><option value="0" data-en="Clear" data-zh="晴">맑음</option><option value="1" data-en="Rain" data-zh="雨">비</option><option value="1" data-en="Fog" data-zh="雾">안개</option><option value="2" data-en="Ice" data-zh="结冰">결빙</option></select>
+      <label for="speed" data-en="Speed" data-zh="倍速">배속</label>
       <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select>
       <button class="btn primary" id="go"></button>
-      <button class="btn" id="reset" data-en="Reset">처음으로</button>
+      <button class="btn" id="reset" data-en="Reset" data-zh="重新开始">처음으로</button>
     </div>
     <div class="mapwrap"><svg id="mapA" viewBox="30 150 1450 830" width="100%" role="img" aria-label="map"></svg></div>
-    <div class="mlegend" data-en="<b>● Measured</b>: 119 arrival, transport and call-to-hospital times by town (Jeju Fire HQ, 2022–2025).<br><b>○ Simulated</b>: traveler location and counts, ER beds, weather. A real service would use rental-car GPS, the visitor-population API, the National Medical Center bed API and C-ITS."><b>● 실측</b>: 읍면별 119 현장도착·이송·신고→병원 시간 (제주소방안전본부 2022~2025)<br><b>○ 모의</b>: 관광객 위치·인원, 응급실 병상, 날씨. 실제 서비스에선 렌터카 GPS·읍면동 방문인구 API·국립중앙의료원 병상 API·C-ITS로 바꿉니다.</div>
+    <div class="mlegend" data-en="<b>● Measured</b>: 119 arrival, transport and call-to-hospital times by town (Jeju Fire HQ, 2022–2025).<br><b>○ Simulated</b>: traveler location and counts, ER beds, weather. A real service would use rental-car GPS, the visitor-population API, the National Medical Center bed API and C-ITS." data-zh="<b>● 实测</b>：各邑面119到达现场、转运、报警至送达医院的时间（济州消防安全本部 2022~2025）<br><b>○ 模拟</b>：游客位置与人数、急诊床位、天气。正式服务将改用租车GPS、访客人口API、国立中央医疗院床位API和C-ITS。"><b>● 실측</b>: 읍면별 119 현장도착·이송·신고→병원 시간 (제주소방안전본부 2022~2025)<br><b>○ 모의</b>: 관광객 위치·인원, 응급실 병상, 날씨. 실제 서비스에선 렌터카 GPS·읍면동 방문인구 API·국립중앙의료원 병상 API·C-ITS로 바꿉니다.</div>
   </div>
   <div>
     <div class="phone"><div class="screen">
       <div class="sbar"><span id="pclock">--:--</span><span>LTE ▂▄▆</span></div>
-      <div class="apphead"><div class="t" data-en="✚ Jeju SafeZone">✚ 제주 세이프존</div><div class="loc" id="ploc"></div>
+      <div class="apphead"><div class="t" data-en="✚ Jeju SafeZone" data-zh="✚ 济州安全区">✚ 제주 세이프존</div><div class="loc" id="ploc"></div>
         <div class="quick" id="quick">
-          <button data-src="route" data-en="▶ Demo">▶ 코스 시연</button>
-          <button data-src="gps" data-en="📡 My GPS">📡 내 GPS</button>
-          <button data-src="vgps" data-en="Virtual GPS">가상 GPS</button>
+          <button data-src="route" data-en="▶ Demo" data-zh="▶ 路线演示">▶ 코스 시연</button>
+          <button data-src="gps" data-en="📡 My GPS" data-zh="📡 我的GPS">📡 내 GPS</button>
+          <button data-src="vgps" data-en="Virtual GPS" data-zh="虚拟GPS">가상 GPS</button>
         </div>
       </div>
       <div class="scroll" id="pscroll">
         <div id="palert"></div>
         <div class="card">
-          <h4 data-en="If you collapsed here now">지금 여기서 쓰러지면</h4>
+          <h4 data-en="If you collapsed here now" data-zh="如果现在在这里突发急症">지금 여기서 쓰러지면</h4>
           <div class="big" id="ptot">-</div>
           <div style="margin:6px 0 8px" id="ptype"></div>
-          <div class="row"><span data-en="Ambulance arrival">구급차 도착</span><b id="parr">-</b></div>
-          <div class="row"><span data-en="Transport to hospital">병원까지 이송</span><b id="ptr">-</b></div>
-          <div class="row"><span data-en="vs. city average">시내 평균 대비</span><b id="pcmp">-</b></div>
+          <div class="row"><span data-en="Ambulance arrival" data-zh="救护车到达">구급차 도착</span><b id="parr">-</b></div>
+          <div class="row"><span data-en="Transport to hospital" data-zh="送往医院">병원까지 이송</span><b id="ptr">-</b></div>
+          <div class="row"><span data-en="vs. city average" data-zh="与市区平均相比">시내 평균 대비</span><b id="pcmp">-</b></div>
         </div>
         <div class="card">
-          <h4><span data-en="Nearest ERs · live free beds">가까운 응급실 · 실시간 가용병상</span> <span style="font-weight:500" data-en="(simulated)">(모의)</span></h4>
+          <h4><span data-en="Nearest ERs · live free beds" data-zh="附近急诊室 · 实时空床">가까운 응급실 · 실시간 가용병상</span> <span style="font-weight:500" data-en="(simulated)" data-zh="（模拟）">(모의)</span></h4>
           <div id="pers"></div>
         </div>
         <div class="card">
-          <h4 data-en="My risk level">내 위험도</h4>
+          <h4 data-en="My risk level" data-zh="我的风险等级">내 위험도</h4>
           <div id="prisk"></div>
         </div>
         <div class="card">
-          <h4 data-en="Alert log">알림 기록</h4>
+          <h4 data-en="Alert log" data-zh="提醒记录">알림 기록</h4>
           <div class="feed" id="pfeed"></div>
         </div>
       </div>
-      <button class="sos" id="sos" data-en="🚨 Call 119 (sends your location)">🚨 119 긴급 신고 (위치 자동 전송)</button>
+      <button class="sos" id="sos" data-en="🚨 Call 119 (sends your location)" data-zh="🚨 119紧急求助（自动发送位置）">🚨 119 긴급 신고 (위치 자동 전송)</button>
       <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
     </div></div>
   </div>
@@ -229,37 +223,37 @@ body.m[data-view=dash] main{padding-bottom:calc(80px + env(safe-area-inset-botto
 <main id="viewB" class="hidden">
   <div class="panel">
     <div class="controls">
-      <label for="season" data-en="Simulation">시뮬레이션</label>
-      <select id="season"><option value="1.35" data-en="Summer peak">여름 성수기</option><option value="1" data-en="Spring / autumn">봄·가을</option><option value="0.7" data-en="Winter">겨울</option></select>
+      <label for="season" data-en="Simulation" data-zh="模拟设置">시뮬레이션</label>
+      <select id="season"><option value="1.35" data-en="Summer peak" data-zh="夏季旺季">여름 성수기</option><option value="1" data-en="Spring / autumn" data-zh="春秋季">봄·가을</option><option value="0.7" data-en="Winter" data-zh="冬季">겨울</option></select>
       <button class="btn" id="pauseB"></button>
-      <span class="note" style="margin:0" data-en="Colour = risk index (travelers now × call-to-hospital time)">색 = 위험지수 (현재 관광객 수 × 신고→병원 시간)</span>
+      <span class="note" style="margin:0" data-en="Colour = risk index (travelers now × call-to-hospital time)" data-zh="颜色 = 风险指数（当前游客数 × 报警至送达医院时间）">색 = 위험지수 (현재 관광객 수 × 신고→병원 시간)</span>
     </div>
     <svg id="mapB" viewBox="30 150 1450 830" width="100%" role="img" aria-label="risk map"></svg>
   </div>
   <div class="panel">
     <div class="kpis">
-      <div class="kpi"><div class="v" id="kTour">-</div><div class="l" data-en="Travelers in towns (sim.)">읍면 체류 관광객 (모의)</div></div>
-      <div class="kpi"><div class="v" id="kDz">-</div><div class="l" data-en="Share in 50+ min zones">이 중 50분↑ 구역</div></div>
-      <div class="kpi"><div class="v" id="kAl">-</div><div class="l" data-en="Entry alerts sent">발송된 진입 알림</div></div>
+      <div class="kpi"><div class="v" id="kTour">-</div><div class="l" data-en="Travelers in towns (sim.)" data-zh="邑面停留游客（模拟）">읍면 체류 관광객 (모의)</div></div>
+      <div class="kpi"><div class="v" id="kDz">-</div><div class="l" data-en="Share in 50+ min zones" data-zh="位于50分钟以上区域">이 중 50분↑ 구역</div></div>
+      <div class="kpi"><div class="v" id="kAl">-</div><div class="l" data-en="Entry alerts sent" data-zh="已发送的进入提醒">발송된 진입 알림</div></div>
     </div>
-    <h4 style="margin:6px 0" data-en="Live risk ranking">실시간 위험 순위</h4>
+    <h4 style="margin:6px 0" data-en="Live risk ranking" data-zh="实时风险排名">실시간 위험 순위</h4>
     <div id="rlist"></div>
     <div id="action"></div>
-    <div class="note" data-en="Traveler counts are simulated from time-of-day and season patterns. A real service would use the <b>Jeju visitor-population API</b> and the <b>rental-car density map</b>. Transport times are measured.">관광객 수는 시간대·계절 패턴으로 만든 모의값입니다. 실제 서비스에선 <b>제주특별자치도 읍면동 방문인구 API</b>와 <b>렌터카 이용 밀도맵</b>으로 바꿉니다. 이송시간은 실측값입니다.</div>
+    <div class="note" data-en="Traveler counts are simulated from time-of-day and season patterns. A real service would use the <b>Jeju visitor-population API</b> and the <b>rental-car density map</b>. Transport times are measured." data-zh="游客人数是按时段和季节规律生成的模拟值。正式服务将改用<b>济州访客人口API</b>和<b>租车使用密度图</b>。转运时间为实测值。">관광객 수는 시간대·계절 패턴으로 만든 모의값입니다. 실제 서비스에선 <b>제주특별자치도 읍면동 방문인구 API</b>와 <b>렌터카 이용 밀도맵</b>으로 바꿉니다. 이송시간은 실측값입니다.</div>
   </div>
 </main>
 
 <nav class="bnav" id="bnav">
-  <button data-view="safe" class="on"><span>✚</span><b data-en="Safety">안전</b></button>
-  <button data-view="map"><span>🗺</span><b data-en="Map">지도</b></button>
-  <button data-view="set"><span>⚙</span><b data-en="Settings">설정</b></button>
-  <button data-view="dash"><span>📊</span><b data-en="Province">지자체</b></button>
+  <button data-view="safe" class="on"><span>✚</span><b data-en="Safety" data-zh="安全">안전</b></button>
+  <button data-view="map"><span>🗺</span><b data-en="Map" data-zh="地图">지도</b></button>
+  <button data-view="set"><span>⚙</span><b data-en="Settings" data-zh="设置">설정</b></button>
+  <button data-view="dash"><span>📊</span><b data-en="Province" data-zh="政府">지자체</b></button>
 </nav>
 
 <script>
 {
 const MOBILE = true;
-const DATA = {"poly": {"한경면": [[55, 745], [150, 575], [225, 688]], "한림읍": [[150, 575], [300, 420], [385, 655], [305, 688], [225, 688]], "대정읍": [[55, 745], [225, 688], [305, 688], [272, 930], [150, 860]], "안덕면": [[305, 688], [385, 655], [530, 665], [450, 870], [272, 930]], "애월읍": [[300, 420], [525, 320], [700, 578], [530, 665], [385, 655]], "제주시내": [[525, 320], [825, 240], [820, 330], [715, 590], [700, 578]], "조천읍": [[825, 240], [1010, 190], [1150, 455], [1000, 555], [715, 590], [820, 330]], "구좌읍": [[1010, 190], [1100, 175], [1375, 330], [1150, 455]], "성산읍": [[1150, 455], [1375, 330], [1440, 385], [1305, 605]], "표선면": [[1000, 555], [1150, 455], [1305, 605], [1150, 725], [1040, 610]], "남원읍": [[715, 590], [1000, 555], [1040, 610], [1150, 725], [900, 805]], "서귀포시내": [[715, 590], [900, 805], [600, 880], [450, 870], [530, 665]]}, "outline": [[55, 745], [150, 575], [300, 420], [525, 320], [825, 240], [1010, 190], [1100, 175], [1375, 330], [1440, 385], [1305, 605], [1150, 725], [900, 805], [600, 880], [450, 870], [272, 930], [150, 860]], "lab": {"한림읍": [292, 560], "대정읍": [192, 775], "안덕면": [392, 762], "애월읍": [478, 470], "조천읍": [935, 378], "구좌읍": [1200, 278], "성산읍": [1318, 440], "표선면": [1165, 578], "남원읍": [960, 630], "한경면": [128, 700]}, "type": {"한경면": "복합형", "한림읍": "이송형", "대정읍": "이송형", "안덕면": "출동형", "애월읍": "출동형", "조천읍": "출동형", "구좌읍": "복합형", "성산읍": "복합형", "표선면": "이송형", "남원읍": "출동형"}, "d": {"한경면": {"arr": 12, "tr": 37.3, "tot": 60.5}, "한림읍": {"arr": 11, "tr": 30.5, "tot": 52.2}, "대정읍": {"arr": 11, "tr": 34.7, "tot": 57.2}, "안덕면": {"arr": 14, "tr": 28.4, "tot": 51.0}, "애월읍": {"arr": 14, "tr": 18.7, "tot": 44.2}, "조천읍": {"arr": 13, "tr": 19.8, "tot": 44.2}, "구좌읍": {"arr": 12, "tr": 32.7, "tot": 57.0}, "성산읍": {"arr": 13, "tr": 41.6, "tot": 69.1}, "표선면": {"arr": 11, "tr": 33.1, "tot": 57.1}, "남원읍": {"arr": 12, "tr": 25.6, "tot": 53.9}}, "dongavg": {"sa": 9.1, "sc": 13.1, "tr": 12.7, "tot": 34.9}, "hosp": [{"x": 665, "y": 300}, {"x": 770, "y": 842}], "anchors": [["제주공항", "제주시내", 33.507, 126.493, 640, 330], ["용두암", "제주시내", 33.5163, 126.512, 610, 345], ["제주시청", "제주시내", 33.4996, 126.5312, 690, 340], ["제주대학교", "제주시내", 33.456, 126.562, 705, 400], ["노형동", "제주시내", 33.484, 126.477, 620, 380], ["서귀포시청", "서귀포시내", 33.2541, 126.5601, 720, 790], ["천지연폭포", "서귀포시내", 33.2448, 126.5592, 700, 810], ["중문", "서귀포시내", 33.249, 126.412, 560, 800], ["강정", "서귀포시내", 33.233, 126.48, 620, 830], ["애월읍사무소", "애월읍", 33.4633, 126.3306, 478, 470], ["한담해안", "애월읍", 33.463, 126.311, 470, 400], ["새별오름", "애월읍", 33.366, 126.357, 520, 560], ["한림읍사무소", "한림읍", 33.411, 126.269, 300, 560], ["협재해변", "한림읍", 33.394, 126.2396, 250, 520], ["한림공원", "한림읍", 33.3893, 126.239, 285, 600], ["금악", "한림읍", 33.355, 126.3, 330, 620], ["한경면사무소", "한경면", 33.342, 126.177, 128, 700], ["수월봉", "한경면", 33.2955, 126.163, 85, 725], ["저지", "한경면", 33.33, 126.26, 185, 665], ["모슬포", "대정읍", 33.219, 126.251, 192, 775], ["송악산", "대정읍", 33.206, 126.2905, 240, 880], ["무릉", "대정읍", 33.27, 126.2, 130, 800], ["화순", "안덕면", 33.244, 126.336, 392, 762], ["산방산", "안덕면", 33.2361, 126.3118, 400, 835], ["동광", "안덕면", 33.3, 126.32, 430, 700], ["조천읍사무소", "조천읍", 33.5381, 126.6335, 860, 300], ["함덕해변", "조천읍", 33.5431, 126.6694, 900, 290], ["선흘", "조천읍", 33.51, 126.71, 960, 330], ["에코랜드", "조천읍", 33.455, 126.667, 980, 430], ["교래", "조천읍", 33.43, 126.68, 950, 470], ["만장굴", "구좌읍", 33.5283, 126.7714, 1150, 300], ["월정리", "구좌읍", 33.556, 126.796, 1190, 250], ["세화", "구좌읍", 33.524, 126.857, 1240, 275], ["비자림", "구좌읍", 33.4906, 126.809, 1160, 360], ["송당", "구좌읍", 33.469, 126.78, 1140, 400], ["성산읍사무소", "성산읍", 33.4497, 126.9118, 1318, 440], ["성산일출봉", "성산읍", 33.4581, 126.9425, 1370, 400], ["섭지코지", "성산읍", 33.424, 126.9306, 1330, 470], ["신산", "성산읍", 33.38, 126.88, 1290, 520], ["수산", "성산읍", 33.43, 126.86, 1260, 450], ["표선면사무소", "표선면", 33.326, 126.833, 1180, 600], ["성읍민속마을", "표선면", 33.387, 126.8, 1110, 520], ["표선해변", "표선면", 33.327, 126.839, 1210, 660], ["가시리", "표선면", 33.35, 126.75, 1060, 590], ["남원읍사무소", "남원읍", 33.279, 126.719, 980, 710], ["위미", "남원읍", 33.276, 126.665, 900, 740], ["큰엉해안", "남원읍", 33.283, 126.735, 1020, 720], ["수망리", "남원읍", 33.33, 126.7, 960, 650]], "ers": [{"n": "제주대병원", "x": 705, "y": 360, "cap": 36, "base": 12}, {"n": "한라병원", "x": 640, "y": 330, "cap": 30, "base": 9}, {"n": "한국병원", "x": 670, "y": 320, "cap": 20, "base": 6}, {"n": "중앙병원", "x": 690, "y": 310, "cap": 16, "base": 5}, {"n": "한마음병원", "x": 650, "y": 315, "cap": 14, "base": 4}, {"n": "서귀포의료원", "x": 770, "y": 842, "cap": 18, "base": 5}], "spots": [{"n": "성산일출봉", "x": 1370, "y": 400}, {"n": "섭지코지", "x": 1330, "y": 470}, {"n": "만장굴", "x": 1180, "y": 300}, {"n": "비자림", "x": 1130, "y": 370}, {"n": "월정리", "x": 1230, "y": 250}, {"n": "함덕해변", "x": 900, "y": 290}, {"n": "에코랜드", "x": 980, "y": 430}, {"n": "한담해안", "x": 470, "y": 400}, {"n": "새별오름", "x": 520, "y": 560}, {"n": "협재해변", "x": 250, "y": 520}, {"n": "한림공원", "x": 285, "y": 600}, {"n": "수월봉", "x": 85, "y": 725}, {"n": "송악산", "x": 240, "y": 880}, {"n": "산방산", "x": 400, "y": 835}, {"n": "용머리해안", "x": 345, "y": 880}, {"n": "성읍민속마을", "x": 1110, "y": 520}, {"n": "표선해변", "x": 1210, "y": 660}, {"n": "큰엉해안", "x": 1020, "y": 720}, {"n": "용두암", "x": 610, "y": 345}, {"n": "천지연폭포", "x": 700, "y": 800}], "routes": [{"name": "동부 코스 · 공항→함덕→만장굴→성산일출봉→성읍→서귀포", "pts": [[640, 330, "제주공항"], [760, 300, null], [900, 290, "함덕해변"], [1050, 262, null], [1180, 300, "만장굴"], [1300, 360, null], [1370, 400, "성산일출봉"], [1330, 470, "섭지코지"], [1220, 560, null], [1110, 520, "성읍민속마을"], [1060, 640, null], [1020, 720, "큰엉해안"], [860, 780, null], [700, 800, "서귀포 시내"]], "en": "East route · Airport→Hamdeok→Manjanggul→Ilchulbong→Seongeup→Seogwipo"}, {"name": "서부 코스 · 공항→한담→협재→수월봉→송악산→산방산→서귀포", "pts": [[640, 330, "제주공항"], [530, 360, null], [470, 400, "한담해안"], [360, 460, null], [250, 520, "협재해변"], [160, 630, null], [95, 715, "수월봉"], [180, 800, null], [240, 880, "송악산"], [400, 835, "산방산"], [520, 800, null], [700, 800, "서귀포 시내"]], "en": "West route · Airport→Handam→Hyeopjae→Suwolbong→Songaksan→Sanbangsan→Seogwipo"}], "tw": {"성산읍": 9000, "구좌읍": 6000, "조천읍": 7000, "애월읍": 8500, "한림읍": 6500, "안덕면": 7000, "대정읍": 4000, "표선면": 4500, "남원읍": 4000, "한경면": 2500}, "stay": {"성산읍": 0.5, "애월읍": 0.45, "조천읍": 0.4, "한림읍": 0.4, "안덕면": 0.3, "표선면": 0.35, "구좌읍": 0.35, "남원읍": 0.3, "대정읍": 0.25, "한경면": 0.2}, "en": {"한경면": "Hangyeong-myeon", "한림읍": "Hallim-eup", "대정읍": "Daejeong-eup", "안덕면": "Andeok-myeon", "애월읍": "Aewol-eup", "조천읍": "Jocheon-eup", "구좌읍": "Gujwa-eup", "성산읍": "Seongsan-eup", "표선면": "Pyoseon-myeon", "남원읍": "Namwon-eup", "제주시내": "Jeju City", "서귀포시내": "Seogwipo City", "서귀포 시내": "Seogwipo City", "복합형": "Combined", "이송형": "Long-transport", "출동형": "Slow-response", "성산일출봉": "Seongsan Ilchulbong", "섭지코지": "Seopjikoji", "만장굴": "Manjanggul Cave", "비자림": "Bijarim Forest", "월정리": "Woljeong-ri", "함덕해변": "Hamdeok Beach", "에코랜드": "Ecoland", "한담해안": "Handam Coast", "새별오름": "Saebyeol Oreum", "협재해변": "Hyeopjae Beach", "한림공원": "Hallim Park", "수월봉": "Suwolbong", "송악산": "Songaksan", "산방산": "Sanbangsan", "용머리해안": "Yongmeori Coast", "성읍민속마을": "Seongeup Folk Village", "표선해변": "Pyoseon Beach", "큰엉해안": "Keuneong Coast", "용두암": "Yongduam Rock", "천지연폭포": "Cheonjiyeon Falls", "제주공항": "Jeju Airport", "제주시청": "Jeju City Hall", "제주대학교": "Jeju National Univ.", "노형동": "Nohyeong-dong", "서귀포시청": "Seogwipo City Hall", "중문": "Jungmun", "강정": "Gangjeong", "애월읍사무소": "Aewol-eup Office", "한림읍사무소": "Hallim-eup Office", "금악": "Geumak", "한경면사무소": "Hangyeong-myeon Office", "저지": "Jeoji", "모슬포": "Moseulpo", "무릉": "Mureung", "화순": "Hwasun", "동광": "Donggwang", "조천읍사무소": "Jocheon-eup Office", "선흘": "Seonheul", "교래": "Gyorae", "세화": "Sehwa", "송당": "Songdang", "성산읍사무소": "Seongsan-eup Office", "신산": "Sinsan", "수산": "Susan", "표선면사무소": "Pyoseon-myeon Office", "가시리": "Gasi-ri", "남원읍사무소": "Namwon-eup Office", "위미": "Wimi", "수망리": "Sumang-ri", "제주대병원": "Jeju Nat'l Univ. Hospital", "한라병원": "Halla Hospital", "한국병원": "Hankook Hospital", "중앙병원": "Jungang Hospital", "한마음병원": "Hanmaeum Hospital", "서귀포의료원": "Seogwipo Medical Center"}};
+const DATA = {"poly": {"한경면": [[55, 745], [150, 575], [225, 688]], "한림읍": [[150, 575], [300, 420], [385, 655], [305, 688], [225, 688]], "대정읍": [[55, 745], [225, 688], [305, 688], [272, 930], [150, 860]], "안덕면": [[305, 688], [385, 655], [530, 665], [450, 870], [272, 930]], "애월읍": [[300, 420], [525, 320], [700, 578], [530, 665], [385, 655]], "제주시내": [[525, 320], [825, 240], [820, 330], [715, 590], [700, 578]], "조천읍": [[825, 240], [1010, 190], [1150, 455], [1000, 555], [715, 590], [820, 330]], "구좌읍": [[1010, 190], [1100, 175], [1375, 330], [1150, 455]], "성산읍": [[1150, 455], [1375, 330], [1440, 385], [1305, 605]], "표선면": [[1000, 555], [1150, 455], [1305, 605], [1150, 725], [1040, 610]], "남원읍": [[715, 590], [1000, 555], [1040, 610], [1150, 725], [900, 805]], "서귀포시내": [[715, 590], [900, 805], [600, 880], [450, 870], [530, 665]]}, "outline": [[55, 745], [150, 575], [300, 420], [525, 320], [825, 240], [1010, 190], [1100, 175], [1375, 330], [1440, 385], [1305, 605], [1150, 725], [900, 805], [600, 880], [450, 870], [272, 930], [150, 860]], "lab": {"한림읍": [292, 560], "대정읍": [192, 775], "안덕면": [392, 762], "애월읍": [478, 470], "조천읍": [935, 378], "구좌읍": [1200, 278], "성산읍": [1318, 440], "표선면": [1165, 578], "남원읍": [960, 630], "한경면": [128, 700]}, "type": {"한경면": "복합형", "한림읍": "이송형", "대정읍": "이송형", "안덕면": "출동형", "애월읍": "출동형", "조천읍": "출동형", "구좌읍": "복합형", "성산읍": "복합형", "표선면": "이송형", "남원읍": "출동형"}, "d": {"한경면": {"arr": 12, "tr": 37.3, "tot": 60.5}, "한림읍": {"arr": 11, "tr": 30.5, "tot": 52.2}, "대정읍": {"arr": 11, "tr": 34.7, "tot": 57.2}, "안덕면": {"arr": 14, "tr": 28.4, "tot": 51.0}, "애월읍": {"arr": 14, "tr": 18.7, "tot": 44.2}, "조천읍": {"arr": 13, "tr": 19.8, "tot": 44.2}, "구좌읍": {"arr": 12, "tr": 32.7, "tot": 57.0}, "성산읍": {"arr": 13, "tr": 41.6, "tot": 69.1}, "표선면": {"arr": 11, "tr": 33.1, "tot": 57.1}, "남원읍": {"arr": 12, "tr": 25.6, "tot": 53.9}}, "dongavg": {"sa": 9.1, "sc": 13.1, "tr": 12.7, "tot": 34.9}, "hosp": [{"x": 665, "y": 300}, {"x": 770, "y": 842}], "anchors": [["제주공항", "제주시내", 33.507, 126.493, 640, 330], ["용두암", "제주시내", 33.5163, 126.512, 610, 345], ["제주시청", "제주시내", 33.4996, 126.5312, 690, 340], ["제주대학교", "제주시내", 33.456, 126.562, 705, 400], ["노형동", "제주시내", 33.484, 126.477, 620, 380], ["서귀포시청", "서귀포시내", 33.2541, 126.5601, 720, 790], ["천지연폭포", "서귀포시내", 33.2448, 126.5592, 700, 810], ["중문", "서귀포시내", 33.249, 126.412, 560, 800], ["강정", "서귀포시내", 33.233, 126.48, 620, 830], ["애월읍사무소", "애월읍", 33.4633, 126.3306, 478, 470], ["한담해안", "애월읍", 33.463, 126.311, 470, 400], ["새별오름", "애월읍", 33.366, 126.357, 520, 560], ["한림읍사무소", "한림읍", 33.411, 126.269, 300, 560], ["협재해변", "한림읍", 33.394, 126.2396, 250, 520], ["한림공원", "한림읍", 33.3893, 126.239, 285, 600], ["금악", "한림읍", 33.355, 126.3, 330, 620], ["한경면사무소", "한경면", 33.342, 126.177, 128, 700], ["수월봉", "한경면", 33.2955, 126.163, 85, 725], ["저지", "한경면", 33.33, 126.26, 185, 665], ["모슬포", "대정읍", 33.219, 126.251, 192, 775], ["송악산", "대정읍", 33.206, 126.2905, 240, 880], ["무릉", "대정읍", 33.27, 126.2, 130, 800], ["화순", "안덕면", 33.244, 126.336, 392, 762], ["산방산", "안덕면", 33.2361, 126.3118, 400, 835], ["동광", "안덕면", 33.3, 126.32, 430, 700], ["조천읍사무소", "조천읍", 33.5381, 126.6335, 860, 300], ["함덕해변", "조천읍", 33.5431, 126.6694, 900, 290], ["선흘", "조천읍", 33.51, 126.71, 960, 330], ["에코랜드", "조천읍", 33.455, 126.667, 980, 430], ["교래", "조천읍", 33.43, 126.68, 950, 470], ["만장굴", "구좌읍", 33.5283, 126.7714, 1150, 300], ["월정리", "구좌읍", 33.556, 126.796, 1190, 250], ["세화", "구좌읍", 33.524, 126.857, 1240, 275], ["비자림", "구좌읍", 33.4906, 126.809, 1160, 360], ["송당", "구좌읍", 33.469, 126.78, 1140, 400], ["성산읍사무소", "성산읍", 33.4497, 126.9118, 1318, 440], ["성산일출봉", "성산읍", 33.4581, 126.9425, 1370, 400], ["섭지코지", "성산읍", 33.424, 126.9306, 1330, 470], ["신산", "성산읍", 33.38, 126.88, 1290, 520], ["수산", "성산읍", 33.43, 126.86, 1260, 450], ["표선면사무소", "표선면", 33.326, 126.833, 1180, 600], ["성읍민속마을", "표선면", 33.387, 126.8, 1110, 520], ["표선해변", "표선면", 33.327, 126.839, 1210, 660], ["가시리", "표선면", 33.35, 126.75, 1060, 590], ["남원읍사무소", "남원읍", 33.279, 126.719, 980, 710], ["위미", "남원읍", 33.276, 126.665, 900, 740], ["큰엉해안", "남원읍", 33.283, 126.735, 1020, 720], ["수망리", "남원읍", 33.33, 126.7, 960, 650]], "ers": [{"n": "제주대병원", "x": 705, "y": 360, "cap": 36, "base": 12}, {"n": "한라병원", "x": 640, "y": 330, "cap": 30, "base": 9}, {"n": "한국병원", "x": 670, "y": 320, "cap": 20, "base": 6}, {"n": "중앙병원", "x": 690, "y": 310, "cap": 16, "base": 5}, {"n": "한마음병원", "x": 650, "y": 315, "cap": 14, "base": 4}, {"n": "서귀포의료원", "x": 770, "y": 842, "cap": 18, "base": 5}], "spots": [{"n": "성산일출봉", "x": 1370, "y": 400}, {"n": "섭지코지", "x": 1330, "y": 470}, {"n": "만장굴", "x": 1180, "y": 300}, {"n": "비자림", "x": 1130, "y": 370}, {"n": "월정리", "x": 1230, "y": 250}, {"n": "함덕해변", "x": 900, "y": 290}, {"n": "에코랜드", "x": 980, "y": 430}, {"n": "한담해안", "x": 470, "y": 400}, {"n": "새별오름", "x": 520, "y": 560}, {"n": "협재해변", "x": 250, "y": 520}, {"n": "한림공원", "x": 285, "y": 600}, {"n": "수월봉", "x": 85, "y": 725}, {"n": "송악산", "x": 240, "y": 880}, {"n": "산방산", "x": 400, "y": 835}, {"n": "용머리해안", "x": 345, "y": 880}, {"n": "성읍민속마을", "x": 1110, "y": 520}, {"n": "표선해변", "x": 1210, "y": 660}, {"n": "큰엉해안", "x": 1020, "y": 720}, {"n": "용두암", "x": 610, "y": 345}, {"n": "천지연폭포", "x": 700, "y": 800}], "routes": [{"name": "동부 코스 · 공항→함덕→만장굴→성산일출봉→성읍→서귀포", "pts": [[640, 330, "제주공항"], [760, 300, null], [900, 290, "함덕해변"], [1050, 262, null], [1180, 300, "만장굴"], [1300, 360, null], [1370, 400, "성산일출봉"], [1330, 470, "섭지코지"], [1220, 560, null], [1110, 520, "성읍민속마을"], [1060, 640, null], [1020, 720, "큰엉해안"], [860, 780, null], [700, 800, "서귀포 시내"]], "en": "East route · Airport→Hamdeok→Manjanggul→Ilchulbong→Seongeup→Seogwipo", "zh": "东部路线 · 机场→咸德→万丈窟→城山日出峰→城邑→西归浦"}, {"name": "서부 코스 · 공항→한담→협재→수월봉→송악산→산방산→서귀포", "pts": [[640, 330, "제주공항"], [530, 360, null], [470, 400, "한담해안"], [360, 460, null], [250, 520, "협재해변"], [160, 630, null], [95, 715, "수월봉"], [180, 800, null], [240, 880, "송악산"], [400, 835, "산방산"], [520, 800, null], [700, 800, "서귀포 시내"]], "en": "West route · Airport→Handam→Hyeopjae→Suwolbong→Songaksan→Sanbangsan→Seogwipo", "zh": "西部路线 · 机场→汉潭→挟才→水月峰→松岳山→山房山→西归浦"}], "tw": {"성산읍": 9000, "구좌읍": 6000, "조천읍": 7000, "애월읍": 8500, "한림읍": 6500, "안덕면": 7000, "대정읍": 4000, "표선면": 4500, "남원읍": 4000, "한경면": 2500}, "stay": {"성산읍": 0.5, "애월읍": 0.45, "조천읍": 0.4, "한림읍": 0.4, "안덕면": 0.3, "표선면": 0.35, "구좌읍": 0.35, "남원읍": 0.3, "대정읍": 0.25, "한경면": 0.2}, "en": {"한경면": "Hangyeong-myeon", "한림읍": "Hallim-eup", "대정읍": "Daejeong-eup", "안덕면": "Andeok-myeon", "애월읍": "Aewol-eup", "조천읍": "Jocheon-eup", "구좌읍": "Gujwa-eup", "성산읍": "Seongsan-eup", "표선면": "Pyoseon-myeon", "남원읍": "Namwon-eup", "제주시내": "Jeju City", "서귀포시내": "Seogwipo City", "서귀포 시내": "Seogwipo City", "복합형": "Combined", "이송형": "Long-transport", "출동형": "Slow-response", "성산일출봉": "Seongsan Ilchulbong", "섭지코지": "Seopjikoji", "만장굴": "Manjanggul Cave", "비자림": "Bijarim Forest", "월정리": "Woljeong-ri", "함덕해변": "Hamdeok Beach", "에코랜드": "Ecoland", "한담해안": "Handam Coast", "새별오름": "Saebyeol Oreum", "협재해변": "Hyeopjae Beach", "한림공원": "Hallim Park", "수월봉": "Suwolbong", "송악산": "Songaksan", "산방산": "Sanbangsan", "용머리해안": "Yongmeori Coast", "성읍민속마을": "Seongeup Folk Village", "표선해변": "Pyoseon Beach", "큰엉해안": "Keuneong Coast", "용두암": "Yongduam Rock", "천지연폭포": "Cheonjiyeon Falls", "제주공항": "Jeju Airport", "제주시청": "Jeju City Hall", "제주대학교": "Jeju National Univ.", "노형동": "Nohyeong-dong", "서귀포시청": "Seogwipo City Hall", "중문": "Jungmun", "강정": "Gangjeong", "애월읍사무소": "Aewol-eup Office", "한림읍사무소": "Hallim-eup Office", "금악": "Geumak", "한경면사무소": "Hangyeong-myeon Office", "저지": "Jeoji", "모슬포": "Moseulpo", "무릉": "Mureung", "화순": "Hwasun", "동광": "Donggwang", "조천읍사무소": "Jocheon-eup Office", "선흘": "Seonheul", "교래": "Gyorae", "세화": "Sehwa", "송당": "Songdang", "성산읍사무소": "Seongsan-eup Office", "신산": "Sinsan", "수산": "Susan", "표선면사무소": "Pyoseon-myeon Office", "가시리": "Gasi-ri", "남원읍사무소": "Namwon-eup Office", "위미": "Wimi", "수망리": "Sumang-ri", "제주대병원": "Jeju Nat'l Univ. Hospital", "한라병원": "Halla Hospital", "한국병원": "Hankook Hospital", "중앙병원": "Jungang Hospital", "한마음병원": "Hanmaeum Hospital", "서귀포의료원": "Seogwipo Medical Center"}, "zh": {"한경면": "翰京面", "한림읍": "翰林邑", "대정읍": "大静邑", "안덕면": "安德面", "애월읍": "涯月邑", "조천읍": "朝天邑", "구좌읍": "旧左邑", "성산읍": "城山邑", "표선면": "表善面", "남원읍": "南元邑", "제주시내": "济州市区", "서귀포시내": "西归浦市区", "서귀포 시내": "西归浦市区", "복합형": "复合型", "이송형": "转运型", "출동형": "出动型", "성산일출봉": "城山日出峰", "섭지코지": "涉地可支", "만장굴": "万丈窟", "비자림": "榧子林", "월정리": "月汀里", "함덕해변": "咸德海滩", "에코랜드": "Ecoland", "한담해안": "汉潭海岸", "새별오름": "晓星岳", "협재해변": "挟才海滩", "한림공원": "翰林公园", "수월봉": "水月峰", "송악산": "松岳山", "산방산": "山房山", "용머리해안": "龙头海岸", "성읍민속마을": "城邑民俗村", "표선해변": "表善海滩", "큰엉해안": "Keuneong海岸", "용두암": "龙头岩", "천지연폭포": "天地渊瀑布", "제주공항": "济州机场", "제주시청": "济州市政府", "제주대학교": "济州大学", "노형동": "老衡洞", "서귀포시청": "西归浦市政府", "중문": "中文旅游区", "강정": "江汀", "애월읍사무소": "涯月邑事务所", "한림읍사무소": "翰林邑事务所", "금악": "今岳", "한경면사무소": "翰京面事务所", "저지": "楮旨", "모슬포": "摹瑟浦", "무릉": "武陵", "화순": "和顺", "동광": "东广", "조천읍사무소": "朝天邑事务所", "선흘": "善屹", "교래": "桥来", "세화": "细花", "송당": "松堂", "성산읍사무소": "城山邑事务所", "신산": "新山", "수산": "水山", "표선면사무소": "表善面事务所", "가시리": "加时里", "남원읍사무소": "南元邑事务所", "위미": "为美", "수망리": "水望里", "제주대병원": "济州大学医院", "한라병원": "汉拿医院", "한국병원": "韩国医院", "중앙병원": "中央医院", "한마음병원": "Hanmaeum医院", "서귀포의료원": "西归浦医疗院"}};
 const $ = id => document.getElementById(id);
 const P = DATA.poly, D = DATA.d, TYPE = DATA.type, DONGAVG = DATA.dongavg;
 const CITY = ['제주시내','서귀포시내'];
@@ -270,41 +264,35 @@ else if(innerWidth < 700 && !location.search.includes('desktop')) { location.rep
 
 // ---------- 언어 ----------
 let saved=null; try{ saved = localStorage.getItem('sz-lang'); }catch(e){}
-let lang = saved || ((navigator.language||'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en');
-const L = (ko, en) => lang==='en' ? en : ko;
-const nm = k => lang==='en' ? (DATA.en[k] || k) : k;
-const num = n => n.toLocaleString(lang==='en'?'en-US':'ko-KR');
+const navL = (navigator.language||'ko').toLowerCase();
+let lang = ['ko','en','zh'].includes(saved) ? saved : navL.startsWith('ko') ? 'ko' : navL.startsWith('zh') ? 'zh' : 'en';
+const L = (ko, en, zh) => lang==='zh' ? zh : lang==='en' ? en : ko;
+const nm = k => lang==='ko' ? k : (DATA[lang][k] || k);
+const num = n => n.toLocaleString(L('ko-KR','en-US','zh-CN'));
 function applyLang(){
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-en]').forEach(el=>{ if(el.dataset.ko===undefined) el.dataset.ko = el.innerHTML; el.innerHTML = lang==='en' ? el.dataset.en : el.dataset.ko; });
-  document.title = L('제주 세이프존 · 시연','Jeju SafeZone · Demo');
-  $('langBtn').textContent = L('EN','한국어');
-  $('verLink').textContent = MOBILE ? L('🖥 PC','🖥 Desktop') : L('📱 모바일','📱 Mobile');
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : lang;
+  document.querySelectorAll('[data-en]').forEach(el=>{ if(el.dataset.ko===undefined) el.dataset.ko = el.innerHTML; el.innerHTML = el.dataset[lang]; });
+  document.title = L('제주 세이프존 · 시연','Jeju SafeZone · Demo','济州安全区 · 演示');
+  $('langSel').value = lang;
+  $('verLink').textContent = MOBILE ? L('🖥 PC','🖥 Desktop','🖥 电脑版') : L('📱 모바일','📱 Mobile','📱 手机版');
   $('verLink').href = MOBILE ? 'index.html?desktop' : 'mobile.html';
-  const rv=routeSel.value||'0'; routeSel.innerHTML = DATA.routes.map((r,i)=>`<option value="${i}">${lang==='en'?r.en:r.name}</option>`).join(''); routeSel.value=rv;
+  const rv=routeSel.value||'0'; routeSel.innerHTML = DATA.routes.map((r,i)=>`<option value="${i}">${lang==='ko'?r.name:r[lang]}</option>`).join(''); routeSel.value=rv;
   const vv=$('vspot').value; $('vspot').innerHTML = AN.map((a,i)=>`<option value="${i}">${nm(a.n)} (${nm(a.k)})</option>`).join(''); $('vspot').value = vv || String(AN.findIndex(a=>a.n==='성산일출봉'));
-  setGo(); $('pauseB').textContent = pausedB ? L('▶ 재생','▶ Play') : L('⏸ 일시정지','⏸ Pause');
-  if($('pfeed').dataset.init!=='1') $('pfeed').innerHTML = `<div>${L('아직 알림이 없습니다','No alerts yet')}</div>`;
+  setGo(); $('pauseB').textContent = pausedB ? L('▶ 재생','▶ Play','▶ 播放') : L('⏸ 일시정지','⏸ Pause','⏸ 暂停');
+  renderFeed();
 }
 
-// ---------- 테마 ----------
-const PAL = {
-  light:{glow:'#ffffff',edge:'#8f9db1',seam:'#ffffff',city:'#d5e0ef',fill:{'복합형':'#f3b0b6','이송형':'#f8ceb3','출동형':'#f6e3ac'},ink:'#0b1b33',halo:'#ffffff',cityInk:'#274569',spot:'#0b2545',spotInk:'#0b2545',route:'#0b2545',car:'#dc2f3d',peak:'#66758b',
-         risk:[[0,[234,239,246]],[.35,[248,212,170]],[.65,[235,112,88]],[1,[170,18,42]]]},
-  dark:{glow:'#121f34',edge:'#40557a',seam:'#0a1322',city:'#1d3557',fill:{'복합형':'#64222f','이송형':'#5f371f','출동형':'#54461c'},ink:'#e9eff8',halo:'#0a1322',cityInk:'#b4cbec',spot:'#9cc0ff',spotInk:'#d0e1ff',route:'#9cc0ff',car:'#ff5563',peak:'#8d9db6',
-         risk:[[0,[30,46,72]],[.35,[104,76,44]],[.65,[182,66,56]],[1,[226,48,64]]]}
-};
+// ---------- 색 ----------
+const PAL = {glow:'#ffffff',edge:'#8f9db1',seam:'#ffffff',city:'#d5e0ef',fill:{'복합형':'#f3b0b6','이송형':'#f8ceb3','출동형':'#f6e3ac'},ink:'#0b1b33',halo:'#ffffff',cityInk:'#274569',spot:'#0b2545',spotInk:'#0b2545',route:'#0b2545',car:'#dc2f3d',peak:'#66758b',
+         risk:[[0,[234,239,246]],[.35,[248,212,170]],[.65,[235,112,88]],[1,[170,18,42]]]};
 const TC = {'복합형':'#c8102e','이송형':'#e0621b','출동형':'#c79100'};
-const pal = () => PAL[document.documentElement.dataset.theme==='dark'?'dark':'light'];
-function setTheme(t){ document.documentElement.dataset.theme=t; try{localStorage.setItem('sz-theme',t)}catch(e){}
-  $('themeBtn').textContent = t==='dark' ? '☀️' : '🌙'; $('themeBtn').title = t==='dark' ? L('라이트 모드','Light mode') : L('다크 모드','Dark mode'); }
 
 // ---------- 지도 ----------
 function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
 function regionAt(x,y){for(const k in P) if(inPoly(x,y,P[k])) return k; return null}
 const pts = p => p.map(q=>q.join(',')).join(' ');
 function baseMap(svg, fillFn, withTour){
-  const c = pal();
+  const c = PAL;
   let s = `<polygon points="${pts(DATA.outline)}" fill="${c.glow}" stroke="${c.glow}" stroke-width="24" stroke-linejoin="round"/>`;
   for(const k in P) s += `<polygon id="${svg.id}_${k}" points="${pts(P[k])}" fill="${fillFn(k)}" stroke="${c.seam}" stroke-width="2.5" stroke-linejoin="round" style="transition:fill .8s"/>`;
   s += `<polygon points="${pts(DATA.outline)}" fill="none" stroke="${c.edge}" stroke-width="2"/>`;
@@ -313,12 +301,12 @@ function baseMap(svg, fillFn, withTour){
   for(const k in DATA.lab){ const [x,y]=DATA.lab[k];
     s += `<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="${c.ink}" stroke="${c.halo}" stroke-width="5" paint-order="stroke">${nm(k)}</text>`;
     s += `<text id="${svg.id}_sub_${k}" x="${x}" y="${y+26}" font-size="15" font-weight="700" text-anchor="middle" fill="${c.ink}" stroke="${c.halo}" stroke-width="4" paint-order="stroke"></text>`; }
-  s += `<text x="675" y="430" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('제주시 시내','Jeju City')}</text><text x="655" y="740" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('서귀포시 시내','Seogwipo City')}</text>`;
+  s += `<text x="675" y="430" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('제주시 시내','Jeju City','济州市区')}</text><text x="655" y="740" font-size="20" font-weight="800" text-anchor="middle" fill="${c.cityInk}">${L('서귀포시 시내','Seogwipo City','西归浦市区')}</text>`;
   for(const h of DATA.hosp) s += `<rect x="${h.x-16}" y="${h.y-16}" width="32" height="32" rx="7" fill="#fff" stroke="#d7192f" stroke-width="3"/><path d="M${h.x-9} ${h.y}h18M${h.x} ${h.y-9}v18" stroke="#d7192f" stroke-width="6"/>`;
   if(withTour) for(const t of DATA.spots) s += `<g><circle cx="${t.x}" cy="${t.y}" r="6" fill="${c.spot}" stroke="${c.halo}" stroke-width="2"/><text x="${t.x+9}" y="${t.y+5}" font-size="13" font-weight="700" fill="${c.spotInk}" stroke="${c.halo}" stroke-width="3" paint-order="stroke">${nm(t.n)}</text></g>`;
   svg.innerHTML = s;
 }
-const typeFill = k => CITY.includes(k) ? pal().city : pal().fill[TYPE[k]];
+const typeFill = k => CITY.includes(k) ? PAL.city : PAL.fill[TYPE[k]];
 
 // ---------- 시계 ----------
 let simMin = 9*60;
@@ -335,14 +323,14 @@ let path=[], pos=0, running=false, lastRegion=null, alerts=0, lastT=0, cur=null,
 let fix=null, watchId=null, gpsTrail=[], vDrift=null;
 const mapA = $('mapA');
 const mode = () => $('src').value;
-const setGo = () => { $('go').textContent = running ? L('⏸ 일시정지','⏸ Pause') : (pos>0 && pos<path.length-1 ? L('▶ 계속','▶ Resume') : L('▶ 출발','▶ Start')); };
+const setGo = () => { $('go').textContent = running ? L('⏸ 일시정지','⏸ Pause','⏸ 暂停') : (pos>0 && pos<path.length-1 ? L('▶ 계속','▶ Resume','▶ 继续') : L('▶ 출발','▶ Start','▶ 出发')); };
 
 function densify(w){ const out=[]; for(let i=0;i<w.length-1;i++){ const [x1,y1]=w[i],[x2,y2]=w[i+1]; const n=Math.max(1,Math.round(Math.hypot(x2-x1,y2-y1)/2)); for(let j=0;j<n;j++) out.push([x1+(x2-x1)*j/n, y1+(y2-y1)*j/n, j==0?w[i][2]:null]); } const l=w[w.length-1]; out.push([l[0],l[1],l[2]]); return out; }
-// 지도만 다시 그리기 (테마·언어 바뀔 때 진행 상태는 유지)
+// 지도만 다시 그리기 (언어 바뀔 때 진행 상태는 유지)
 function redrawA(){
   baseMap(mapA, typeFill, true);
-  for(const k in DATA.lab) $(`mapA_sub_${k}`).textContent = L(`병원까지 ${Math.round(D[k].tot)}분`, `${Math.round(D[k].tot)} min to ER`);
-  const r = DATA.routes[routeSel.value||0], c = pal();
+  for(const k in DATA.lab) $(`mapA_sub_${k}`).textContent = L(`병원까지 ${Math.round(D[k].tot)}분`, `${Math.round(D[k].tot)} min to ER`,`到医院${Math.round(D[k].tot)}分钟`);
+  const r = DATA.routes[routeSel.value||0], c = PAL;
   mapA.insertAdjacentHTML('beforeend', `<polyline id="rline" points="${pts(r.pts.map(p=>[p[0],p[1]]))}" fill="none" stroke="${c.route}" stroke-width="3" stroke-dasharray="8 7" opacity=".55" style="display:${mode()==='route'?'inline':'none'}"/>
     <polyline id="trail" points="" fill="none" stroke="${c.route}" stroke-width="5" stroke-linecap="round" opacity=".85"/>
     <circle id="ring" r="26" cx="-99" cy="-99" fill="${c.car}" opacity=".25"><animate attributeName="r" values="18;34;18" dur="1.6s" repeatCount="indefinite"/></circle>
@@ -358,11 +346,12 @@ function moveCar(){
   placeCar(p[0],p[1]); drawTrail();
   const k = regionAt(p[0],p[1]) || lastRegion;
   if(k && k!==lastRegion){ onEnter(k); lastRegion=k; }
-  if(p[2]) logFeed(L(`📍 ${p[2]} 도착`, `📍 Arrived: ${nm(p[2])}`));
+  if(p[2]) logFeed(()=>L(`📍 ${p[2]} 도착`, `📍 Arrived: ${nm(p[2])}`,`📍 到达${nm(p[2])}`));
   updatePhone(k, p);
 }
+function levels(){ return [{txt:L('안전','Safe','安全'),c:'#2f8f5b'},{txt:L('보통','Moderate','一般'),c:'#b98a12'},{txt:L('주의','Caution','注意'),c:'#d9692b'},{txt:L('경고','Warning','警告'),c:'#c0392b'},{txt:L('위험','Danger','危险'),c:'#9b1028'},{txt:L('매우 위험','Severe','非常危险'),c:'#6d0a1c'}]; }
 function personalLevel(k){
-  const Lv = [{txt:L('안전','Safe'),c:'#2f8f5b'},{txt:L('보통','Moderate'),c:'#b98a12'},{txt:L('주의','Caution'),c:'#d9692b'},{txt:L('경고','Warning'),c:'#c0392b'},{txt:L('위험','Danger'),c:'#9b1028'},{txt:L('매우 위험','Severe'),c:'#6d0a1c'}];
+  const Lv = levels();
   if(CITY.includes(k)) return {lv:0, ...Lv[0]};
   const t=D[k].tot; let lv = t>=55?3:t>=45?2:1;
   lv += (+$('exp').value>=2?1:0) + (+$('comp').value) + (+$('wx').value);
@@ -370,22 +359,22 @@ function personalLevel(k){
 }
 const nearestERs = p => ERS.map(e=>({...e, km: Math.hypot(e.x-p[0], e.y-p[1])/19})).sort((a,b)=>a.km-b.km).slice(0,3);
 const optText = id => $(id).selectedOptions[0].textContent;
-function onEnter(k){
+function onEnter(k, quiet){
   const lv = personalLevel(k); let html='';
   if(CITY.includes(k)){
-    html = `<div class="alert" style="background:#2f8f5b"><div class="h">✅ ${L(`${k} 진입 · 응급의료 접근 양호`, `Entered ${nm(k)} · good access to emergency care`)}</div><div class="b">${L(`응급의료기관이 가까운 지역입니다. 신고→병원 평균 ${DONGAVG.tot}분.`, `Emergency hospitals are close. Call to hospital averages ${DONGAVG.tot} min.`)}</div></div>`;
-    logFeed(L(`✅ ${k} 진입 (데드존 해제)`, `✅ Entered ${nm(k)} (left dead zone)`));
+    html = `<div class="alert" style="background:#2f8f5b"><div class="h">✅ ${L(`${k} 진입 · 응급의료 접근 양호`, `Entered ${nm(k)} · good access to emergency care`,`进入${nm(k)} · 急救条件良好`)}</div><div class="b">${L(`응급의료기관이 가까운 지역입니다. 신고→병원 평균 ${DONGAVG.tot}분.`, `Emergency hospitals are close. Call to hospital averages ${DONGAVG.tot} min.`,`附近有急救医院。从报警到送达医院平均${DONGAVG.tot}分钟。`)}</div></div>`;
+    if(!quiet) logFeed(()=>L(`✅ ${k} 진입 (데드존 해제)`, `✅ Entered ${nm(k)} (left dead zone)`,`✅ 进入${nm(k)}（离开急救盲区）`));
   } else {
-    const d=D[k]; alerts++;
-    const why=[]; if(+$('exp').value>=2) why.push(L('초보 운전','new driver')); if(+$('comp').value) why.push(L('취약 동행자','vulnerable companion')); if(+$('wx').value) why.push(L(optText('wx')+' 노면', ['','wet roads','fog','icy roads'][$('wx').selectedIndex]));
+    const d=D[k]; if(!quiet) alerts++;
+    const why=[]; if(+$('exp').value>=2) why.push(L('초보 운전','new driver','新手驾驶')); if(+$('comp').value) why.push(L('취약 동행자','vulnerable companion','有需照顾的同行者')); if(+$('wx').value) why.push(L(optText('wx')+' 노면', ['','wet roads','fog','icy roads'][$('wx').selectedIndex],['','雨天路滑','大雾','道路结冰'][$('wx').selectedIndex]));
     const tips = [];
-    if(d.tr>30) tips.push(L('병원 이송 30분 초과 구역 → 심정지 시 닥터헬기 요청 대상', 'Transport over 30 min → air ambulance (doctor helicopter) for cardiac arrest'));
-    if(d.arr>=12) tips.push(L(`구급차 도착 ${d.arr}분 → 주변 AED 위치를 미리 확인하세요`, `Ambulance takes ${d.arr} min → check where the nearest AED is`));
-    if(+$('wx').value==2) tips.push(L('결빙 구간: 중산간 도로 대신 해안도로 우회 권장', 'Ice: take the coastal road instead of mid-mountain roads'));
-    if(+$('exp').value>=2 && d.tot>=55) tips.push(L('초보 운전: 야간 이동은 피하세요', 'New driver: avoid driving here at night'));
-    html = `<div class="alert dz"><div class="h">⚠️ ${L(`응급의료 데드존 진입 · ${k}`, `Entering an emergency-care dead zone · ${nm(k)}`)}<span class="lv" style="background:${lv.c}">${lv.txt}</span></div>
-      <div class="b">${L(`여기서 쓰러지면 병원까지 평균 <b>${d.tot}분</b> (시내의 ${(d.tot/DONGAVG.tot).toFixed(1)}배)`, `If you collapse here, reaching a hospital takes <b>${d.tot} min</b> on average (${(d.tot/DONGAVG.tot).toFixed(1)}× the city)`)}<br>${tips.map(t=>'· '+t).join('<br>')}${why.length?`<br><span style="opacity:.8">${L('위험도 가중','Risk raised by')}: ${why.join(', ')}</span>`:''}</div></div>`;
-    logFeed(L(`⚠️ ${k} 진입 · ${TYPE[k]} · 위험도 ${lv.txt}`, `⚠️ Entered ${nm(k)} · ${nm(TYPE[k])} · risk ${lv.txt}`));
+    if(d.tr>30) tips.push(L('병원 이송 30분 초과 구역 → 심정지 시 닥터헬기 요청 대상', 'Transport over 30 min → air ambulance (doctor helicopter) for cardiac arrest','送医超过30分钟的区域 → 心脏骤停时可请求医疗直升机'));
+    if(d.arr>=12) tips.push(L(`구급차 도착 ${d.arr}분 → 주변 AED 위치를 미리 확인하세요`, `Ambulance takes ${d.arr} min → check where the nearest AED is`,`救护车需${d.arr}分钟到达 → 请提前确认附近AED的位置`));
+    if(+$('wx').value==2) tips.push(L('결빙 구간: 중산간 도로 대신 해안도로 우회 권장', 'Ice: take the coastal road instead of mid-mountain roads','道路结冰：建议绕行沿海公路，避开山间道路'));
+    if(+$('exp').value>=2 && d.tot>=55) tips.push(L('초보 운전: 야간 이동은 피하세요', 'New driver: avoid driving here at night','新手驾驶：请避免夜间行车'));
+    html = `<div class="alert dz"><div class="h">⚠️ ${L(`응급의료 데드존 진입 · ${k}`, `Entering an emergency-care dead zone · ${nm(k)}`,`进入急救盲区 · ${nm(k)}`)}<span class="lv" style="background:${lv.c}">${lv.txt}</span></div>
+      <div class="b">${L(`여기서 쓰러지면 병원까지 평균 <b>${d.tot}분</b> (시내의 ${(d.tot/DONGAVG.tot).toFixed(1)}배)`, `If you collapse here, reaching a hospital takes <b>${d.tot} min</b> on average (${(d.tot/DONGAVG.tot).toFixed(1)}× the city)`,`如在此突发急症，送达医院平均需<b>${d.tot}分钟</b>（市区的${(d.tot/DONGAVG.tot).toFixed(1)}倍）`)}<br>${tips.map(t=>'· '+t).join('<br>')}${why.length?`<br><span style="opacity:.8">${L('위험도 가중','Risk raised by','风险上升因素')}: ${why.join(', ')}</span>`:''}</div></div>`;
+    if(!quiet) logFeed(()=>L(`⚠️ ${k} 진입 · ${TYPE[k]} · 위험도 ${levels()[lv.lv].txt}`, `⚠️ Entered ${nm(k)} · ${nm(TYPE[k])} · risk ${levels()[lv.lv].txt}`,`⚠️ 进入${nm(k)} · ${nm(TYPE[k])} · 风险：${levels()[lv.lv].txt}`));
   }
   $('palert').innerHTML = html; $('pscroll').scrollTop = 0;
 }
@@ -393,31 +382,33 @@ function updatePhone(k,p){
   if(!k || !p) return;
   if(mode()==='route'){
     const next = path.slice(Math.floor(pos)+1).find(q=>q[2]);
-    $('ploc').textContent = L(`현재 ${k}${next?` · 다음 ${next[2]}`:' · 도착'}`, `Now: ${nm(k)}${next?` · next: ${nm(next[2])}`:' · arrived'}`);
+    $('ploc').textContent = L(`현재 ${k}${next?` · 다음 ${next[2]}`:' · 도착'}`, `Now: ${nm(k)}${next?` · next: ${nm(next[2])}`:' · arrived'}`,`当前 ${nm(k)}${next?` · 下一站 ${nm(next[2])}`:' · 已到达'}`);
   } else if(fix){
-    $('ploc').textContent = L(`현재 ${k} · ${fix.near} 부근 · ${mode()==='gps'?`GPS ±${Math.round(fix.acc)}m`:'가상 GPS'}`, `Now: ${nm(k)} · near ${nm(fix.near)} · ${mode()==='gps'?`GPS ±${Math.round(fix.acc)} m`:'virtual GPS'}`);
+    $('ploc').textContent = L(`현재 ${k} · ${fix.near} 부근 · ${mode()==='gps'?`GPS ±${Math.round(fix.acc)}m`:'가상 GPS'}`, `Now: ${nm(k)} · near ${nm(fix.near)} · ${mode()==='gps'?`GPS ±${Math.round(fix.acc)} m`:'virtual GPS'}`,`当前 ${nm(k)} · ${nm(fix.near)}附近 · ${mode()==='gps'?`GPS ±${Math.round(fix.acc)}米`:'虚拟GPS'}`);
   }
-  const unit = `<small> ${L('분 (119 신고→병원)','min (119 call → hospital)')}</small>`;
+  const unit = `<small> ${L('분 (119 신고→병원)','min (119 call → hospital)','分钟（119报警→医院）')}</small>`;
   if(CITY.includes(k)){
     $('ptot').innerHTML = `${DONGAVG.tot}${unit}`;
-    $('ptype').innerHTML = `<span class="pill" style="background:#2f8f5b">${L('데드존 아님 · 시내','Not a dead zone · city')}</span>`;
-    $('parr').textContent = L('약 9분','about 9 min'); $('ptr').textContent = L(`${DONGAVG.tr}분`,`${DONGAVG.tr} min`); $('pcmp').textContent = L('기준','baseline');
+    $('ptype').innerHTML = `<span class="pill" style="background:#2f8f5b">${L('데드존 아님 · 시내','Not a dead zone · city','非急救盲区 · 市区')}</span>`;
+    $('parr').textContent = L('약 9분','about 9 min','约9分钟'); $('ptr').textContent = L(`${DONGAVG.tr}분`,`${DONGAVG.tr} min`,`${DONGAVG.tr}分钟`); $('pcmp').textContent = L('기준','baseline','基准');
   } else {
     const d=D[k];
     $('ptot').innerHTML = `${d.tot}${unit}`;
-    $('ptype').innerHTML = `<span class="pill" style="background:${TC[TYPE[k]]}">${L(`${TYPE[k]} 데드존`, `${nm(TYPE[k])} dead zone`)}</span>`;
-    $('parr').textContent = L(`${d.arr}분`,`${d.arr} min`); $('ptr').textContent = L(`${d.tr}분`,`${d.tr} min`);
-    $('pcmp').innerHTML = `<span style="color:var(--brand)">+${(d.tot-DONGAVG.tot).toFixed(1)} ${L('분','min')}</span>`;
+    $('ptype').innerHTML = `<span class="pill" style="background:${TC[TYPE[k]]}">${L(`${TYPE[k]} 데드존`, `${nm(TYPE[k])} dead zone`,`${nm(TYPE[k])}急救盲区`)}</span>`;
+    $('parr').textContent = L(`${d.arr}분`,`${d.arr} min`,`${d.arr}分钟`); $('ptr').textContent = L(`${d.tr}분`,`${d.tr} min`,`${d.tr}分钟`);
+    $('pcmp').innerHTML = `<span style="color:var(--brand)">+${(d.tot-DONGAVG.tot).toFixed(1)} ${L('분','min','分钟')}</span>`;
   }
   $('pers').innerHTML = nearestERs(p).map(e=>{
     const pct=e.beds/e.cap, c = pct<.2?'#c0392b':pct<.5?'#d9692b':'#2f8f5b';
-    return `<div class="row"><span>${nm(e.n)} <span style="color:var(--sub)">· ${L('약','~')}${Math.round(e.km)}km</span></span><b style="color:${c}">${e.beds}/${e.cap}</b></div><div class="bar"><i style="width:${pct*100}%;background:${c}"></i></div>`}).join('');
+    return `<div class="row"><span>${nm(e.n)} <span style="color:var(--sub)">· ${L('약','~','约')}${Math.round(e.km)}km</span></span><b style="color:${c}">${e.beds}/${e.cap}</b></div><div class="bar"><i style="width:${pct*100}%;background:${c}"></i></div>`}).join('');
   const lv = personalLevel(k);
-  const drv = [[L('운전 경력','Driving'), optText('exp')], [L('동행','With'), optText('comp')], [L('날씨','Weather'), optText('wx')]];
+  const drv = [[L('운전 경력','Driving','驾龄'), optText('exp')], [L('동행','With','同行者'), optText('comp')], [L('날씨','Weather','天气'), optText('wx')]];
   $('prisk').innerHTML = `<div class="big" style="font-size:26px;color:${lv.c}">${lv.txt}</div>` + drv.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
 }
-function logFeed(t){ const f=$('pfeed'); if(f.dataset.init!=='1'){f.innerHTML='';f.dataset.init='1'} f.insertAdjacentHTML('afterbegin', `<div>${fmt(simMin)} ${t}</div>`); }
-function clearPhone(){ $('palert').innerHTML=''; $('pfeed').dataset.init=''; $('pfeed').innerHTML=`<div>${L('아직 알림이 없습니다','No alerts yet')}</div>`; }
+const FEED = [];
+function renderFeed(){ $('pfeed').innerHTML = FEED.length ? FEED.map(e=>`<div>${e.t} ${e.f()}</div>`).join('') : `<div>${L('아직 알림이 없습니다','No alerts yet','暂无提醒')}</div>`; }
+function logFeed(f){ FEED.unshift({t:fmt(simMin), f}); renderFeed(); }
+function clearPhone(){ $('palert').innerHTML=''; FEED.length=0; renderFeed(); }
 $('go').onclick = ()=>{ if(pos>=path.length-1){ startRoute(); clearPhone(); moveCar(); } running=!running; setGo(); };
 ['exp','comp','wx'].forEach(id=>$(id).onchange=()=>{ if(lastRegion && cur){ onEnter(lastRegion); updatePhone(lastRegion, cur); } });
 
@@ -435,7 +426,7 @@ function locate(lat, lon){
 }
 function applyFix(lat, lon, acc){
   const Lc = locate(lat, lon);
-  if(!Lc){ $('ploc').textContent = L(`제주 본섬 밖 (${lat.toFixed(4)}, ${lon.toFixed(4)}) · 판정 불가`, `Outside Jeju island (${lat.toFixed(4)}, ${lon.toFixed(4)})`); setStat(L('제주 본섬 밖입니다','You are outside Jeju island')); return; }
+  if(!Lc){ $('ploc').textContent = L(`제주 본섬 밖 (${lat.toFixed(4)}, ${lon.toFixed(4)}) · 판정 불가`, `Outside Jeju island (${lat.toFixed(4)}, ${lon.toFixed(4)})`,`不在济州本岛（${lat.toFixed(4)}, ${lon.toFixed(4)}）· 无法判定`); setStat(L('제주 본섬 밖입니다','You are outside Jeju island','您不在济州本岛')); return; }
   fix = {lat, lon, acc, near:Lc.near};
   placeCar(Lc.x, Lc.y);
   gpsTrail.push([Lc.x, Lc.y]); if(gpsTrail.length>400) gpsTrail.shift(); drawTrail();
@@ -446,12 +437,12 @@ function applyFix(lat, lon, acc){
 const setStat = t => { $('gpsStat').textContent = t; };
 function stopGps(){ if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } clearInterval(vDrift); vDrift=null; }
 function startGps(){
-  if(!('geolocation' in navigator)){ setStat(L('이 브라우저는 위치 기능을 지원하지 않습니다','This browser has no location support')); return; }
-  if(!window.isSecureContext){ setStat(L('GPS는 https 주소나 PC에 저장된 파일로 열었을 때만 동작합니다 → 가상 GPS로 시연하세요','GPS only works on an https address → use virtual GPS')); return; }
-  setStat(L('위치 권한을 허용해 주세요…','Please allow location access…'));
+  if(!('geolocation' in navigator)){ setStat(L('이 브라우저는 위치 기능을 지원하지 않습니다','This browser has no location support','此浏览器不支持定位功能')); return; }
+  if(!window.isSecureContext){ setStat(L('GPS는 https 주소나 PC에 저장된 파일로 열었을 때만 동작합니다 → 가상 GPS로 시연하세요','GPS only works on an https address → use virtual GPS','GPS仅在https网址下可用 → 请使用虚拟GPS')); return; }
+  setStat(L('위치 권한을 허용해 주세요…','Please allow location access…','请允许获取位置信息…'));
   watchId = navigator.geolocation.watchPosition(
     p => applyFix(p.coords.latitude, p.coords.longitude, p.coords.accuracy),
-    e => setStat({1:L('위치 권한이 거부됨 → 브라우저 주소창의 권한 설정에서 허용','Location permission denied → allow it in the browser settings'),2:L('위치를 찾을 수 없음 (GPS 신호)','Position unavailable (GPS signal)'),3:L('위치 응답 시간 초과','Location request timed out')}[e.code] || e.message),
+    e => setStat({1:L('위치 권한이 거부됨 → 브라우저 주소창의 권한 설정에서 허용','Location permission denied → allow it in the browser settings','定位权限被拒绝 → 请在浏览器设置中允许'),2:L('위치를 찾을 수 없음 (GPS 신호)','Position unavailable (GPS signal)','无法获取位置（GPS信号）'),3:L('위치 응답 시간 초과','Location request timed out','定位请求超时')}[e.code] || e.message),
     {enableHighAccuracy:true, maximumAge:2000, timeout:15000});
 }
 function startVirtual(){
@@ -469,7 +460,7 @@ function switchSrc(){
   if(m==='route'){ startRoute(); }
   else { path=[]; pos=0; redrawA(); }
   setGo();
-  if(m==='gps'){ $('ploc').textContent = L('GPS 수신 대기 중…','Waiting for GPS…'); startGps(); }
+  if(m==='gps'){ $('ploc').textContent = L('GPS 수신 대기 중…','Waiting for GPS…','正在等待GPS信号…'); startGps(); }
   if(m==='vgps') startVirtual();
 }
 $('src').onchange = switchSrc; $('reset').onclick = switchSrc; routeSel.onchange = switchSrc;
@@ -489,19 +480,19 @@ $('sos').onclick = ()=>{
   const heli = !city && d.tr>30;
   const er = nearestERs(p).sort((a,b)=>b.beds-a.beds)[0];
   const rows = [
-    [L('좌표 (근사)','Coordinates (approx.)'), `${lat}, ${lon}`],
-    [L('가까운 랜드마크','Nearest landmark'), L(`${land} 부근`, `near ${nm(land)}`)],
-    [L('현재 지역','Area'), city ? nm(k) : `${nm(k)} · ${nm(TYPE[k])}`],
-    [L('신고자 정보','Caller'), `${L('관광객','Traveler')} · ${optText('comp')}`],
-    [L('예상 구급차 도착','Expected ambulance'), city ? L('약 9분','about 9 min') : L(`${d.arr}분`,`${d.arr} min`)],
-    [L('병상 여유 응급실','ER with free beds'), L(`${er.n} (${er.beds}병상)`, `${nm(er.n)} (${er.beds} beds)`)]];
-  $('sheet').innerHTML = `<h3>🚨 ${L('119 상황실로 전송됨 (시연)','Sent to the 119 control room (demo)')}</h3>`
+    [L('좌표 (근사)','Coordinates (approx.)','坐标（近似）'), `${lat}, ${lon}`],
+    [L('가까운 랜드마크','Nearest landmark','附近地标'), L(`${land} 부근`, `near ${nm(land)}`,`${nm(land)}附近`)],
+    [L('현재 지역','Area','当前区域'), city ? nm(k) : `${nm(k)} · ${nm(TYPE[k])}`],
+    [L('신고자 정보','Caller','报警人信息'), `${L('관광객','Traveler','游客')} · ${optText('comp')}`],
+    [L('예상 구급차 도착','Expected ambulance','预计救护车到达'), city ? L('약 9분','about 9 min','约9分钟') : L(`${d.arr}분`,`${d.arr} min`,`${d.arr}分钟`)],
+    [L('병상 여유 응급실','ER with free beds','有空床的急诊室'), L(`${er.n} (${er.beds}병상)`, `${nm(er.n)} (${er.beds} beds)`,`${nm(er.n)}（${er.beds}张床位）`)]];
+  $('sheet').innerHTML = `<h3>🚨 ${L('119 상황실로 전송됨 (시연)','Sent to the 119 control room (demo)','已发送至119指挥中心（演示）')}</h3>`
    + rows.map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')
-   + (heli?`<div class="alert" style="background:#9b1028;margin-top:10px"><div class="h">${L('닥터헬기 동시 요청 권고','Also request the air ambulance')}</div><div class="b">${L(`이송 구간 ${d.tr}분 > 30분 기준`, `Transport ${d.tr} min > 30 min threshold`)}</div></div>`:'')
-   + `<div class="note">${L('주소를 몰라도 위치·랜드마크가 자동으로 전달됩니다. 보호자 비상연락처에도 문자가 갑니다.','Your position and landmark are sent even if you do not know the address. Your emergency contact gets a text too.')}</div>
-   <button class="btn" id="closeSheet" style="width:100%;margin-top:10px;min-height:44px">${L('닫기','Close')}</button>`;
+   + (heli?`<div class="alert" style="background:#9b1028;margin-top:10px"><div class="h">${L('닥터헬기 동시 요청 권고','Also request the air ambulance','建议同时请求医疗直升机')}</div><div class="b">${L(`이송 구간 ${d.tr}분 > 30분 기준`, `Transport ${d.tr} min > 30 min threshold`,`转运需${d.tr}分钟 > 30分钟标准`)}</div></div>`:'')
+   + `<div class="note">${L('주소를 몰라도 위치·랜드마크가 자동으로 전달됩니다. 보호자 비상연락처에도 문자가 갑니다.','Your position and landmark are sent even if you do not know the address. Your emergency contact gets a text too.','即使不知道地址，也会自动发送您的位置和附近地标，并短信通知紧急联系人。')}</div>
+   <button class="btn" id="closeSheet" style="width:100%;margin-top:10px;min-height:44px">${L('닫기','Close','关闭')}</button>`;
   $('modal').classList.add('on'); $('closeSheet').onclick = ()=>$('modal').classList.remove('on');
-  logFeed(L('🚨 119 긴급 신고 전송','🚨 119 call sent'));
+  logFeed(()=>L('🚨 119 긴급 신고 전송','🚨 119 call sent','🚨 已发送119紧急求助'));
 };
 $('modal').onclick = e => { if(e.target.id==='modal') $('modal').classList.remove('on'); };
 
@@ -515,7 +506,7 @@ function tourists(k){
   return Math.round(base * (day*0.85 + night*0.25) * (+$('season').value) * noise);
 }
 function riskColor(r){
-  const stops = pal().risk;
+  const stops = PAL.risk;
   for(let i=1;i<stops.length;i++) if(r<=stops[i][0]){const[a,ca]=stops[i-1],[b,cb]=stops[i];const t=(r-a)/(b-a);return `rgb(${ca.map((v,j)=>Math.round(v+(cb[j]-v)*t)).join(',')})`}
   return `rgb(${stops[stops.length-1][1].join(',')})`;
 }
@@ -524,19 +515,19 @@ function updB(){
   for(const k in DATA.lab){ const n=tourists(k), t=D[k].tot; tot+=n; if(t>=50) dz+=n; rows.push({k,n,t,r:n*t}); }
   const maxR = Math.max(...rows.map(r=>r.r))||1;
   for(const r of rows){ $(`mapB_${r.k}`).setAttribute('fill', riskColor(r.r/maxR*0.95+0.03));
-    $(`mapB_sub_${r.k}`).textContent = L(`관광객 ${num(r.n)}명 · ${Math.round(r.t)}분`, `${num(r.n)} · ${Math.round(r.t)} min`); }
-  for(const c of CITY) $(`mapB_${c}`).setAttribute('fill', pal().city);
+    $(`mapB_sub_${r.k}`).textContent = L(`관광객 ${num(r.n)}명 · ${Math.round(r.t)}분`, `${num(r.n)} · ${Math.round(r.t)} min`,`游客${num(r.n)}人 · ${Math.round(r.t)}分钟`); }
+  for(const c of CITY) $(`mapB_${c}`).setAttribute('fill', PAL.city);
   rows.sort((a,b)=>b.r-a.r);
   $('kTour').textContent = num(tot); $('kDz').textContent = Math.round(dz/Math.max(tot,1)*100)+'%'; $('kAl').textContent = num(alerts + Math.round(tot*0.62));
-  $('rlist').innerHTML = rows.map((r,i)=>`<div class="risk"><span class="n">${i+1}</span><div><b>${nm(r.k)}</b> <span class="pill" style="background:${TC[TYPE[r.k]]};font-size:11px">${nm(TYPE[r.k])}</span><div style="font-size:12px;color:var(--sub)">${L(`관광객 ${num(r.n)}명 · 병원까지 ${r.t}분`, `${num(r.n)} travelers · ${r.t} min to hospital`)}</div><div class="bar" style="margin-top:4px"><i style="width:${r.r/maxR*100}%;background:${riskColor(r.r/maxR*0.95+0.03)}"></i></div></div><b style="text-align:right">${Math.round(r.r/maxR*100)}</b></div>`).join('');
+  $('rlist').innerHTML = rows.map((r,i)=>`<div class="risk"><span class="n">${i+1}</span><div><b>${nm(r.k)}</b> <span class="pill" style="background:${TC[TYPE[r.k]]};font-size:11px">${nm(TYPE[r.k])}</span><div style="font-size:12px;color:var(--sub)">${L(`관광객 ${num(r.n)}명 · 병원까지 ${r.t}분`, `${num(r.n)} travelers · ${r.t} min to hospital`,`游客${num(r.n)}人 · 到医院${r.t}分钟`)}</div><div class="bar" style="margin-top:4px"><i style="width:${r.r/maxR*100}%;background:${riskColor(r.r/maxR*0.95+0.03)}"></i></div></div><b style="text-align:right">${Math.round(r.r/maxR*100)}</b></div>`).join('');
   const top = rows[0], t = TYPE[top.k];
-  const act = t==='출동형' ? L(`구급차 1대를 ${top.k} 관광지 주변으로 전진 배치`, `Move one ambulance forward to the tourist sites in ${nm(top.k)}`)
-            : t==='이송형' ? L(`${top.k}: 닥터헬기 대기 · 이송 거점 병원 사전 연락`, `${nm(top.k)}: put the air ambulance on standby and alert the receiving hospital`)
-            : L(`${top.k}: 이동형 응급의료팀 파견 + 닥터헬기 대기`, `${nm(top.k)}: send a mobile emergency team and put the air ambulance on standby`);
-  $('action').innerHTML = `<div class="act" style="background:#9b1028"><b>${L('지금 권고 조치','Recommended now')}</b><br>${act}<br><span style="opacity:.85">${L(`근거: 위험지수 1위 (관광객 ${num(top.n)}명 × ${top.t}분)`, `Why: highest risk index (${num(top.n)} travelers × ${top.t} min)`)}</span></div>`;
+  const act = t==='출동형' ? L(`구급차 1대를 ${top.k} 관광지 주변으로 전진 배치`, `Move one ambulance forward to the tourist sites in ${nm(top.k)}`,`将1辆救护车提前部署到${nm(top.k)}景点周边`)
+            : t==='이송형' ? L(`${top.k}: 닥터헬기 대기 · 이송 거점 병원 사전 연락`, `${nm(top.k)}: put the air ambulance on standby and alert the receiving hospital`,`${nm(top.k)}：医疗直升机待命 · 提前联系接收医院`)
+            : L(`${top.k}: 이동형 응급의료팀 파견 + 닥터헬기 대기`, `${nm(top.k)}: send a mobile emergency team and put the air ambulance on standby`,`${nm(top.k)}：派遣移动急救队 + 医疗直升机待命`);
+  $('action').innerHTML = `<div class="act" style="background:#9b1028"><b>${L('지금 권고 조치','Recommended now','当前建议措施')}</b><br>${act}<br><span style="opacity:.85">${L(`근거: 위험지수 1위 (관광객 ${num(top.n)}명 × ${top.t}분)`, `Why: highest risk index (${num(top.n)} travelers × ${top.t} min)`,`依据：风险指数第1位（游客${num(top.n)}人 × ${top.t}分钟）`)}</span></div>`;
 }
 const redrawB = () => { baseMap(mapB, typeFill, false); updB(); };
-$('pauseB').onclick=()=>{ pausedB=!pausedB; $('pauseB').textContent = pausedB ? L('▶ 재생','▶ Play') : L('⏸ 일시정지','⏸ Pause'); };
+$('pauseB').onclick=()=>{ pausedB=!pausedB; $('pauseB').textContent = pausedB ? L('▶ 재생','▶ Play','▶ 播放') : L('⏸ 일시정지','⏸ Pause','⏸ 暂停'); };
 $('season').onchange=updB;
 
 // ---------- 탭 (데스크톱) / 하단 메뉴 (모바일) ----------
@@ -550,13 +541,11 @@ document.querySelectorAll('#bnav button').forEach(b=>b.onclick=()=>{
   scrollTo(0,0);
 });
 
-// ---------- 테마·언어 버튼 ----------
-function rerenderAll(){ applyLang(); redrawA(); redrawB(); if(lastRegion && cur){ onEnter(lastRegion); updatePhone(lastRegion, cur); } else if(!cur) $('ploc').textContent = L('코스를 고르고 출발을 누르세요','Pick a route and press Start'); }
-$('themeBtn').onclick = ()=>{ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'); redrawA(); redrawB(); };
-$('langBtn').onclick = ()=>{ lang = lang==='en'?'ko':'en'; try{localStorage.setItem('sz-lang',lang)}catch(e){} rerenderAll(); setTheme(document.documentElement.dataset.theme); };
+// ---------- 언어 메뉴 ----------
+function rerenderAll(){ applyLang(); redrawA(); redrawB(); if(lastRegion && cur){ onEnter(lastRegion, true); updatePhone(lastRegion, cur); } else if(!cur) $('ploc').textContent = L('코스를 고르고 출발을 누르세요','Pick a route and press Start','请选择路线并点击出发'); }
+$('langSel').onchange = ()=>{ lang = $('langSel').value; try{localStorage.setItem('sz-lang',lang)}catch(e){} $('modal').classList.remove('on'); rerenderAll(); };
 
 // ---------- 시작 ----------
-setTheme(document.documentElement.dataset.theme);
 applyLang();
 path = densify(DATA.routes[0].pts); redrawA(); moveCar(); redrawB();
 if(MOBILE) document.querySelector('#quick button[data-src=route]').classList.add('on');
@@ -565,13 +554,13 @@ function loop(t){
   const dt = Math.min(100, t-(lastT||t)); lastT=t;
   const sp = +$('speed').value;
   if(running){ pos += dt*0.06*sp; simMin += dt*0.012*sp;
-    if(pos >= path.length-1){ pos=path.length-1; running=false; setGo(); logFeed(L('🏁 코스 종료','🏁 Route finished')); }
+    if(pos >= path.length-1){ pos=path.length-1; running=false; setGo(); logFeed(()=>L('🏁 코스 종료','🏁 Route finished','🏁 路线结束')); }
     moveCar(); }
   else if(!pausedB && dashOn()) simMin += dt*0.02;
   acc += dt;
   if(acc>1000){ acc=0; tickBeds(); if(dashOn() && !pausedB) updB(); if(lastRegion && cur) updatePhone(lastRegion, cur); }
   if(mode()!=='route'){ const n=new Date(); simMin=n.getHours()*60+n.getMinutes(); }
-  $('clock').textContent = (mode()==='route' ? L('모의 시각 ','Sim time ') : L('현재 시각 ','Now ')) + fmt(simMin);
+  $('clock').textContent = (mode()==='route' ? L('모의 시각 ','Sim time ','模拟时间 ') : L('현재 시각 ','Now ','当前时间 ')) + fmt(simMin);
   $('pclock').textContent = fmt(simMin);
   requestAnimationFrame(loop);
 }
